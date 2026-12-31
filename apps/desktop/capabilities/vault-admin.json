@@ -1,0 +1,19 @@
+{
+  "$schema": "https://schema.tauri.app/config/2/capability",
+  "identifier": "vault-admin",
+  "description": "Single capability binding for the desktop vault-admin window. Isolates backup recovery code, linked device approval, and 5-Lock release seeding away from main-shell.",
+  "windows": [
+    "vault-admin"
+  ],
+  "permissions": [
+    "core:window:allow-show",
+    "core:window:allow-hide",
+    "mycelium:allow-vault-status",
+    "mycelium:allow-vault-unlock",
+    "mycelium:allow-vault-lock",
+    "mycelium:allow-vault-sigchain-rotate",
+    "mycelium:allow-vault-guardian-recover",
+    "mycelium:allow-cohort-seed-mint",
+    "mycelium:allow-cap-revoke-epoch-rotate"
+  ]
+}

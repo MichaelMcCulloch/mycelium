@@ -1,0 +1,362 @@
+stages:
+  - foundation
+  - validate
+  - verify
+  - package
+  - deploy
+
+include:
+  - component: $CI_SERVER_FQDN/fleet/ci-components/workflow@v1.0.3
+    inputs:
+      tag_pipeline_mode: always
+  - component: $CI_SERVER_FQDN/fleet/ci-components/validate@v1.0.3
+    inputs:
+      stage: validate
+      kustomize_paths: "deploy/gateway deploy/k8s"
+      shell_paths: deploy
+      alpine_image: $SHARED_CI_MIRROR/alpine:3.20
+  - component: $CI_SERVER_FQDN/fleet/ci-components/promote@v1.0.3
+    inputs:
+      stage: deploy
+      app_name: mycelium
+      namespace: mycelium
+      project: apps
+      alpine_image: $SHARED_CI_MIRROR/alpine:3.20
+
+default:
+  artifacts:
+    expire_in: 1 day
+
+variables:
+  FOUNDATION_IMAGE: $CI_REGISTRY_IMAGE/foundation
+  BUILDKIT_ADDR: tcp://buildkitd.buildkit.svc.cluster.local:1234
+  DOCKER_BUILDKIT: "1"
+  BUILDKIT_PROGRESS: plain
+  GIT_DEPTH: "0"
+  IMAGE_TAG: $CI_COMMIT_SHORT_SHA
+
+.remote_buildkit:
+  image: $SHARED_CI_MIRROR/docker:cli
+  before_script:
+    - printf '%s' "$CI_REGISTRY_PASSWORD" | docker login "$CI_REGISTRY" -u "$CI_REGISTRY_USER" --password-stdin
+    - |
+      set -eu
+      docker buildx create --name "mycelium-bx-${CI_JOB_ID}" --driver remote "$BUILDKIT_ADDR" --use >/dev/null
+      BK_ATTEMPTS=0
+      until docker buildx inspect --bootstrap >/dev/null 2>&1; do
+        BK_ATTEMPTS=$((BK_ATTEMPTS + 1))
+        [ "$BK_ATTEMPTS" -ge 30 ] && { docker buildx inspect --bootstrap || true; exit 1; }
+        echo "Waiting for BuildKit daemon (${BK_ATTEMPTS}/30)..."
+        sleep 3
+      done
+  after_script:
+    - docker buildx rm "mycelium-bx-${CI_JOB_ID}" >/dev/null 2>&1 || true
+
+# ---------------------------------------------------------------------------
+# foundation_image — pre-baked CI toolchain image (Verus, Z3, Kani/CBMC,
+# cyclecheck, cargo-nextest, sccache, sops, age, Android SDK/NDK, Windows MinGW,
+# warmed Cargo cache). Triggered manually when CI dependencies evolve.
+# ---------------------------------------------------------------------------
+foundation_image:
+  extends: .remote_buildkit
+  tags: [multithreaded]
+  stage: foundation
+  needs: []
+  rules:
+    - if: '$REBUILD_FOUNDATION == "true"'
+      when: on_success
+    - when: manual
+      allow_failure: true
+  script:
+    - |
+      set -eu
+      if ! command -v sops >/dev/null 2>&1; then
+        wget -qO /tmp/sops "https://github.com/getsops/sops/releases/download/v3.13.3/sops-v3.13.3.linux.amd64"
+        echo "e5bec3346a873ae91d871550f3e698c1aad962aff462a080e40f25fde17fef6b  /tmp/sops" | sha256sum -c -
+        install -m 0755 /tmp/sops /usr/local/bin/sops
+        rm -f /tmp/sops
+      fi
+      . ./scripts/dev/load-env.sh
+      docker buildx build \
+        --file docker/foundation/Dockerfile \
+        --pull \
+        --provenance=false \
+        --build-arg "BUILDKIT_CACHE_MOUNT_NS=${CI_PROJECT_PATH_SLUG}-foundation" \
+        --build-arg "CYCLECHECK_DOWNLOAD_URL=${CYCLECHECK_DOWNLOAD_URL:-}" \
+        --tag "${FOUNDATION_IMAGE}:${CI_COMMIT_SHORT_SHA}" \
+        --tag "${FOUNDATION_IMAGE}:latest" \
+        --push \
+        .
+
+# ---------------------------------------------------------------------------
+# Shared Rust CI template for multithreaded Kubernetes runner pods:
+#   - Uses foundation image with pre-warmed Cargo registry + sccache
+#   - Fixed physical path /opt/mycelium-build + SCCACHE_BASEDIRS=/opt/mycelium-build
+# ---------------------------------------------------------------------------
+.rust_ci:
+  image: $FOUNDATION_IMAGE:latest
+  tags: [multithreaded]
+  cache: []
+  variables:
+    CARGO_HOME: /usr/local/cargo
+    CARGO_INCREMENTAL: "0"
+    CARGO_TERM_COLOR: always
+    SCCACHE_BASEDIRS: /opt/mycelium-build
+    SCCACHE_REDIS_EXPIRATION: "0"
+    SCCACHE_REDIS_RW_MODE: READ_WRITE
+    CARGO_TARGET_DIR: /opt/mycelium-build/target
+    KANI_TARGET_DIR: /opt/mycelium-build/kani-target
+    VERUS_BIN: /usr/local/bin/verus
+    Z3_BIN: /usr/local/bin/z3
+    KANI_BIN: /usr/local/bin/cargo-kani
+    CYCLECHECK_BIN: /usr/local/bin/cyclecheck
+  before_script:
+    - source scripts/ci/prepare-ci.sh
+  after_script:
+    - sccache --show-stats || true
+
+# ---------------------------------------------------------------------------
+# Unified Verify Stage: Zero Shadow Gate + 18-crate Verus + cyclecheck +
+# Clippy + nextest/cargo test across all 4 workspaces + Release-profile
+# (opt-level=3, lto=fat) CPU & 7-network wire-entropy profiling gate.
+# ---------------------------------------------------------------------------
+check_test_verify:
+  extends: .rust_ci
+  stage: verify
+  timeout: 25m
+  rules:
+    - if: '$CI_COMMIT_TAG == null'
+  script:
+    - ./scripts/ci/run-check-test-verify.sh
+  artifacts:
+    when: always
+    expire_in: 1 day
+    paths:
+      - profile-report/
+    reports:
+      codequality: gl-code-quality-report.json
+
+check_test_verify_tag:
+  extends: .rust_ci
+  stage: verify
+  timeout: 25m
+  rules:
+    - if: '$CI_COMMIT_TAG'
+  script:
+    - |
+      mkdir -p "$CI_PROJECT_DIR/verify-meta" "$CI_PROJECT_DIR/profile-report"
+      if ./scripts/ci/check-prior-green-pipeline.sh "$CI_PROJECT_DIR/verify-meta/prior-green-pipeline-id"; then
+        printf '[]\n' > "$CI_PROJECT_DIR/gl-code-quality-report.json"
+        exit 0
+      fi
+      ./scripts/ci/run-check-test-verify.sh
+  artifacts:
+    when: always
+    expire_in: never
+    paths:
+      - verify-meta/
+      - profile-report/
+    reports:
+      codequality: gl-code-quality-report.json
+
+emulator_qa:
+  extends: .rust_ci
+  stage: verify
+  timeout: 35m
+  rules:
+    - if: '$CI_COMMIT_TAG == null'
+  script:
+    - ./scripts/ci/run-emulator-qa.sh
+  artifacts:
+    when: always
+    expire_in: 1 day
+    paths:
+      - emulator-qa-report/
+
+emulator_qa_tag:
+  extends: .rust_ci
+  stage: verify
+  timeout: 35m
+  rules:
+    - if: '$CI_COMMIT_TAG'
+  script:
+    - |
+      mkdir -p "$CI_PROJECT_DIR/emulator-qa-report"
+      if ./scripts/ci/check-prior-green-pipeline.sh; then
+        exit 0
+      fi
+      ./scripts/ci/run-emulator-qa.sh
+  artifacts:
+    when: always
+    expire_in: never
+    paths:
+      - emulator-qa-report/
+
+kani_audit:
+  extends: .rust_ci
+  stage: verify
+  timeout: 15m
+  needs: []
+  rules:
+    - when: manual
+      allow_failure: true
+  script:
+    - RUN_KANI=1 ./verification/run_all_proofs.sh
+
+# ---------------------------------------------------------------------------
+# Cross-Platform Installer Packaging (Linux, Windows, Apple, Android)
+# Runs immediately after check_test_verify in parallel with emulator_qa.
+# ---------------------------------------------------------------------------
+.package_installers:
+  extends: .rust_ci
+  stage: package
+  timeout: 30m
+  script:
+    - ./scripts/ci/package-installers.sh "$CI_PROJECT_DIR/dist"
+
+package_installers:
+  extends: .package_installers
+  needs:
+    - check_test_verify
+  rules:
+    - if: '$CI_COMMIT_TAG == null'
+  artifacts:
+    name: "mycelium-installers-$CI_COMMIT_SHORT_SHA"
+    expire_in: 1 day
+    paths:
+      - dist/
+
+package_installers_tag:
+  extends: .package_installers
+  needs:
+    - job: check_test_verify_tag
+      artifacts: true
+  rules:
+    - if: '$CI_COMMIT_TAG'
+  script:
+    - |
+      PRIOR_FILE="$CI_PROJECT_DIR/verify-meta/prior-green-pipeline-id"
+      if [ -s "$PRIOR_FILE" ] && ./scripts/ci/promote-prior-installers.sh "$(tr -d '[:space:]' < "$PRIOR_FILE")" "$CI_PROJECT_DIR/dist"; then
+        exit 0
+      fi
+      ./scripts/ci/package-installers.sh "$CI_PROJECT_DIR/dist"
+  artifacts:
+    name: "mycelium-installers-$CI_COMMIT_SHORT_SHA"
+    expire_in: never
+    paths:
+      - dist/
+
+# ---------------------------------------------------------------------------
+# Sovereign Node Runtime Container Image (default branch & tags, zero DinD)
+# ---------------------------------------------------------------------------
+.container_image:
+  extends: .remote_buildkit
+  stage: package
+  retry: 1
+  script:
+    - |
+      set -eu
+      umask 077
+      TMP_WORK="$(mktemp -d)"
+      trap 'rm -rf "$TMP_WORK"' EXIT
+
+      PRIOR_FILE="$CI_PROJECT_DIR/verify-meta/prior-green-pipeline-id"
+      if [ -n "${CI_COMMIT_TAG:-}" ] && [ -s "$PRIOR_FILE" ] && docker buildx imagetools inspect "$CI_REGISTRY_IMAGE:$CI_COMMIT_SHORT_SHA" >/dev/null 2>&1; then
+        echo "[promote-image] Prior green pipeline #$(tr -d '[:space:]' < "$PRIOR_FILE") already built & tested $CI_REGISTRY_IMAGE:$CI_COMMIT_SHORT_SHA; promoting manifest to $CI_COMMIT_TAG."
+        docker buildx imagetools create \
+          --tag "$CI_REGISTRY_IMAGE:$CI_COMMIT_TAG" \
+          "$CI_REGISTRY_IMAGE:$CI_COMMIT_SHORT_SHA"
+        DIGEST="$(docker buildx imagetools inspect "$CI_REGISTRY_IMAGE:$CI_COMMIT_TAG" 2>/dev/null | sed -n 's/^[[:space:]]*Digest:[[:space:]]*\(sha256:[0-9a-f]*\).*/\1/p' | head -n 1)"
+        mkdir -p build-info
+        printf 'COMPONENT=mycelium\nKUSTOMIZE_NAME=mycelium-relay\nIMAGE_NAME=%s\nIMAGE_TAG=%s\nIMAGE_DIGEST=%s\nMYCELIUM_IMAGE_TAG=%s\nMYCELIUM_IMAGE_DIGEST=%s\n' \
+          "$CI_REGISTRY_IMAGE" "$CI_COMMIT_TAG" "$DIGEST" "$CI_COMMIT_TAG" "$DIGEST" > build-info/mycelium.env
+        exit 0
+      fi
+
+      if [ -z "${SCCACHE_REDIS_ENDPOINT:-}${SCCACHE_REDIS:-}${SCCACHE_REDIS_CLUSTER_ENDPOINTS:-}" ]; then
+        echo "Set GitLab SCCACHE_REDIS / SCCACHE_REDIS_ENDPOINT for shared sccache." >&2
+        exit 1
+      fi
+      : "${RUSTC_WRAPPER:?CI must configure RUSTC_WRAPPER}"
+      env | grep -E '^(RUSTC_WRAPPER|SCCACHE_[A-Z0-9_]+)=' > "${TMP_WORK}/sccache.env"
+
+      # 1. Run simulate-cathedral smoke test on the built runtime stage (zero DinD)
+      docker buildx build \
+        --file Dockerfile \
+        --target runtime-smoke \
+        --pull \
+        --secret "id=sccache_env,src=${TMP_WORK}/sccache.env" \
+        --build-arg "FOUNDATION_IMAGE=${FOUNDATION_IMAGE}:latest" \
+        --build-arg "BUILDKIT_CACHE_MOUNT_NS=${CI_PROJECT_PATH_SLUG}-runtime" \
+        --output type=cacheonly \
+        .
+
+      # 2. Push the immutable runtime stage and capture exact @sha256 digest
+      set -- docker buildx build \
+        --file Dockerfile \
+        --target runtime \
+        --pull \
+        --provenance=false \
+        --secret "id=sccache_env,src=${TMP_WORK}/sccache.env" \
+        --build-arg "FOUNDATION_IMAGE=${FOUNDATION_IMAGE}:latest" \
+        --build-arg "BUILDKIT_CACHE_MOUNT_NS=${CI_PROJECT_PATH_SLUG}-runtime" \
+        --metadata-file "${TMP_WORK}/metadata.json" \
+        --tag "${CI_REGISTRY_IMAGE}:${CI_COMMIT_SHORT_SHA}"
+      if [ -n "${CI_COMMIT_TAG:-}" ]; then
+        set -- "$@" --tag "${CI_REGISTRY_IMAGE}:${CI_COMMIT_TAG}"
+      fi
+      set -- "$@" --push .
+      "$@"
+
+      DIGEST="$(sed -n 's/.*"containerimage.digest"[[:space:]]*:[[:space:]]*"\(sha256:[0-9a-f]*\)".*/\1/p' "${TMP_WORK}/metadata.json" | head -n 1)"
+      [ -n "$DIGEST" ] || { echo "ERROR: missing containerimage.digest" >&2; cat "${TMP_WORK}/metadata.json" >&2; exit 1; }
+      mkdir -p build-info
+      printf 'COMPONENT=mycelium\nKUSTOMIZE_NAME=mycelium-relay\nIMAGE_NAME=%s\nIMAGE_TAG=%s\nIMAGE_DIGEST=%s\n' \
+        "$CI_REGISTRY_IMAGE" "$CI_COMMIT_SHORT_SHA" "$DIGEST" > build-info/mycelium.env
+      echo "Built, verified (simulate-cathedral), and pushed ${CI_REGISTRY_IMAGE}:${CI_COMMIT_SHORT_SHA}@${DIGEST}"
+
+container_image:
+  extends: .container_image
+  needs:
+    - check_test_verify
+    - emulator_qa
+  rules:
+    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
+  artifacts:
+    paths:
+      - build-info/
+    expire_in: 1 day
+
+container_image_tag:
+  extends: .container_image
+  needs:
+    - job: check_test_verify_tag
+      artifacts: true
+    - job: emulator_qa_tag
+      artifacts: false
+  rules:
+    - if: '$CI_COMMIT_TAG'
+  artifacts:
+    paths:
+      - build-info/
+    expire_in: never
+
+# ---------------------------------------------------------------------------
+# GitLab Package Registry Upload + Official Release Page (`v*` version tags)
+# ---------------------------------------------------------------------------
+publish_release:
+  stage: deploy
+  image: $SHARED_CI_MIRROR/alpine:3.20
+  needs:
+    - job: package_installers_tag
+      artifacts: true
+    - job: check_test_verify_tag
+      artifacts: false
+    - job: emulator_qa_tag
+      artifacts: false
+  rules:
+    - if: '$CI_COMMIT_TAG =~ /^v[0-9]+\.[0-9]+\.[0-9]+.*/'
+  before_script:
+    - apk add --no-cache curl jq
+  script:
+    - sh scripts/ci/publish-release.sh "$CI_PROJECT_DIR/dist"

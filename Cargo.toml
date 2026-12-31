@@ -1,0 +1,167 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/mycelium-sys-enclave",
+    "crates/mycelium-crypto",
+    "crates/mycelium-keystore",
+    "crates/mycelium-vault",
+    "crates/mycelium-wire",
+    "crates/mycelium-nat",
+    "crates/mycelium-dht",
+    "crates/mycelium-trust",
+    "crates/mycelium-bgp",
+    "crates/mycelium-netstack",
+    "crates/mycelium-caps",
+    "crates/mycelium-data",
+    "crates/mycelium-wasm",
+    "crates/mycelium-ui",
+    "crates/mycelium-node",
+]
+
+[workspace.package]
+version = "1.2.0"
+edition = "2024"
+rust-version = "1.85"
+authors = ["Michael McCulloch <michael.james.mcculloch@fastmail.com>"]
+
+[workspace.dependencies]
+# Internal workspace library crates (strict acyclic topological order)
+mycelium-sys-enclave = { path = "crates/mycelium-sys-enclave" }
+mycelium-crypto = { path = "crates/mycelium-crypto" }
+mycelium-keystore = { path = "crates/mycelium-keystore" }
+mycelium-vault = { path = "crates/mycelium-vault" }
+mycelium-wire = { path = "crates/mycelium-wire" }
+mycelium-nat = { path = "crates/mycelium-nat" }
+mycelium-dht = { path = "crates/mycelium-dht" }
+mycelium-trust = { path = "crates/mycelium-trust" }
+mycelium-bgp = { path = "crates/mycelium-bgp" }
+mycelium-netstack = { path = "crates/mycelium-netstack" }
+mycelium-caps = { path = "crates/mycelium-caps" }
+mycelium-data = { path = "crates/mycelium-data" }
+mycelium-wasm = { path = "crates/mycelium-wasm" }
+mycelium-ui = { path = "crates/mycelium-ui" }
+
+# Core crypto & math
+blake3 = "1.8"
+sha3 = "0.12"
+sha2 = "0.11"
+hkdf = "0.13"
+aes = "0.9"
+aes-gcm = "0.11"
+cipher = "0.5"
+chacha20 = "0.10"
+chacha20poly1305 = "0.11"
+argon2 = "0.6"
+zeroize = { version = "1.8", features = ["derive"] }
+subtle = "2.6"
+rand = "0.10"
+rand_core = "0.10"
+rand_chacha = "0.10"
+frodo-kem-rs = "0.10.0"
+libcrux-ml-kem = "0.0.13"
+libcrux-ml-dsa = "0.0.13"
+slh-dsa = "0.2.0"
+hqc-kem = "0.1.0-rc.3"
+elligator2 = "0.1.0"
+curve25519-dalek = "5.1"
+ed25519-dalek = "3.0"
+vsss-rs = "6.0.1"
+p256 = { version = "0.14", features = ["ecdsa", "arithmetic"] }
+tss-esapi = "7.7.0"
+keyring = "4.2.0"
+
+# Storage, serialization, sync, runtime
+ciborium = "0.2"
+serde = { version = "1.0", features = ["derive"] }
+serde_bytes = "0.11"
+serde_json = "1.0"
+toml = "0.8"
+base64 = "0.22"
+hex = "0.4"
+bytes = "1.7"
+thiserror = "2.0"
+redb = "5.0.1"
+bao-tree = { version = "0.17.0", features = ["tokio_fsm"] }
+flate2 = "1.1"
+ruzstd = "0.9"
+tokio = { version = "1.40", features = ["full"] }
+tokio-stream = "0.1"
+axum = "0.8"
+http = "1.6"
+wasm-encoder = "0.263"
+wasmtime = { version = "51.0.1", default-features = false, features = ["cranelift", "pooling-allocator", "component-model", "async", "runtime"] }
+libc = "0.2"
+socket2 = "0.6"
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+
+# Optimize dev & test profiles so post-quantum crypto (ML-KEM/ML-DSA/SLH-DSA/Frodo/HQC),
+# Argon2id vaults, GF(2^64) IBLT algebra, Bao/BLAKE3, compression, and Wasmtime execute
+# at near-release speed (~15x-500x faster in CI/local tests) while preserving every
+# debug_assert! and integer overflow check and avoiding 200+ MiB DWARF link blobs.
+[profile.dev]
+opt-level = 1
+debug = "line-tables-only"
+
+[profile.test]
+opt-level = 1
+debug = "line-tables-only"
+
+[profile.dev.package."*"]
+opt-level = 2
+debug = false
+
+[profile.test.package."*"]
+opt-level = 2
+debug = false
+
+[profile.dev.package.mycelium-crypto]
+opt-level = 2
+[profile.test.package.mycelium-crypto]
+opt-level = 2
+[profile.dev.package.mycelium-keystore]
+opt-level = 2
+[profile.test.package.mycelium-keystore]
+opt-level = 2
+[profile.dev.package.mycelium-vault]
+opt-level = 2
+[profile.test.package.mycelium-vault]
+opt-level = 2
+[profile.dev.package.mycelium-wire]
+opt-level = 2
+[profile.test.package.mycelium-wire]
+opt-level = 2
+[profile.dev.package.mycelium-nat]
+opt-level = 2
+[profile.test.package.mycelium-nat]
+opt-level = 2
+[profile.dev.package.mycelium-dht]
+opt-level = 2
+[profile.test.package.mycelium-dht]
+opt-level = 2
+[profile.dev.package.mycelium-trust]
+opt-level = 2
+[profile.test.package.mycelium-trust]
+opt-level = 2
+[profile.dev.package.mycelium-bgp]
+opt-level = 2
+[profile.test.package.mycelium-bgp]
+opt-level = 2
+[profile.dev.package.mycelium-netstack]
+opt-level = 2
+[profile.test.package.mycelium-netstack]
+opt-level = 2
+[profile.dev.package.mycelium-caps]
+opt-level = 2
+[profile.test.package.mycelium-caps]
+opt-level = 2
+[profile.dev.package.mycelium-data]
+opt-level = 2
+[profile.test.package.mycelium-data]
+opt-level = 2
+[profile.dev.package.mycelium-wasm]
+opt-level = 2
+[profile.test.package.mycelium-wasm]
+opt-level = 2

@@ -1,0 +1,53 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Mycelium",
+  "version": "1.7.4",
+  "identifier": "org.mycelium.mesh",
+  "build": {
+    "frontendDist": "../assets"
+  },
+  "app": {
+    "withGlobalTauri": false,
+    "windows": [
+      {
+        "label": "main-shell",
+        "title": "Mycelium — Cozy Sovereign Mesh",
+        "width": 1280,
+        "height": 840,
+        "minWidth": 360,
+        "minHeight": 560,
+        "resizable": true,
+        "visible": true
+      },
+      {
+        "label": "vault-admin",
+        "title": "Mycelium — Four-Zone Vault & Custody",
+        "width": 520,
+        "height": 640,
+        "minWidth": 360,
+        "minHeight": 480,
+        "resizable": false,
+        "visible": false
+      }
+    ],
+    "security": {
+      "csp": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' mycblob:; media-src 'self' mycblob:; font-src 'self'; connect-src ipc: http://ipc.localhost; frame-src 'none'; child-src 'none'; object-src 'none'; require-trusted-types-for 'script'; trusted-types mycelium-ui-policy",
+      "assetProtocol": {
+        "enable": false,
+        "scope": []
+      },
+      "dangerousDisableAssetCspModification": false,
+      "capabilities": [
+        "main-shell",
+        "vault-admin"
+      ]
+    }
+  },
+  "plugins": {
+    "mycblob": {
+      "scheme": "mycblob",
+      "rangeRequests": true,
+      "zeroIframes": true
+    }
+  }
+}

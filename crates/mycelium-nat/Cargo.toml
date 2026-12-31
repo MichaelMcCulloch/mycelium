@@ -1,0 +1,20 @@
+[package]
+name = "mycelium-nat"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+license = "AGPL-3.0-or-later"
+description = "NAT traversal, UDP hole-punching, and relay path probing for Mycelium"
+
+[dependencies]
+ciborium.workspace = true
+mycelium-crypto.workspace = true
+mycelium-wire.workspace = true
+rand.workspace = true
+rand_core.workspace = true
+serde.workspace = true
+serde_bytes.workspace = true
+subtle.workspace = true
+thiserror.workspace = true
+tokio.workspace = true

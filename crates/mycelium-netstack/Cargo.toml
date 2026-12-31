@@ -1,0 +1,17 @@
+[package]
+name = "mycelium-netstack"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+license = "AGPL-3.0-or-later"
+description = "Woronin-body ATP septal pore, 512-frame slab pool, and MYCBAO11 verification for Mycelium"
+
+[dependencies]
+bao-tree.workspace = true
+blake3.workspace = true
+mycelium-crypto.workspace = true
+mycelium-trust.workspace = true
+mycelium-vault.workspace = true
+ruzstd.workspace = true
+thiserror.workspace = true

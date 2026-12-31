@@ -1,0 +1,85 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# XcodeGen specification for Mycelium Universal Native App (iOS 16+, iPadOS 16+, macOS 13+)
+name: Mycelium
+options:
+  bundleIdPrefix: org.mycelium
+  deploymentTarget:
+    iOS: "16.0"
+    macOS: "13.0"
+  xcodeVersion: "15.4"
+  generateEmptyDirectories: true
+
+settings:
+  base:
+    SWIFT_VERSION: "5.9"
+    MARKETING_VERSION: "1.2.0"
+    CURRENT_PROJECT_VERSION: "9"
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+    ENABLE_HARDENED_RUNTIME: YES
+
+targets:
+  MyceliumApp:
+    type: application
+    supportedDestinations: [iOS, macOS]
+    deploymentTarget:
+      iOS: "16.0"
+      macOS: "13.0"
+    settings:
+      base:
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+    sources:
+      - path: MyceliumApp
+    dependencies:
+      - framework: Frameworks/MyceliumAppleFFI.xcframework
+        embed: false
+      - sdk: CryptoKit.framework
+      - sdk: Security.framework
+      - sdk: DeviceCheck.framework
+      - sdk: LocalAuthentication.framework
+      - sdk: Network.framework
+      - sdk: MultipeerConnectivity.framework
+      - sdk: CoreBluetooth.framework
+      - sdk: NetworkExtension.framework
+        platformFilter: iOS
+      - sdk: AVFoundation.framework
+      - sdk: AVKit.framework
+      - sdk: PhotosUI.framework
+      - sdk: UniformTypeIdentifiers.framework
+      - sdk: UserNotifications.framework
+      - sdk: EventKit.framework
+      - sdk: EventKitUI.framework
+        platformFilter: iOS
+    info:
+      path: MyceliumApp/Info.plist
+      properties:
+        CFBundleDisplayName: Mycelium
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
+        LSRequiresIPhoneOS: true
+        UILaunchScreen: {}
+        CFBundleURLTypes:
+          - CFBundleTypeRole: Editor
+            CFBundleURLName: org.mycelium.app
+            CFBundleURLSchemes:
+              - myc
+        NSCameraUsageDescription: "Scan a friend's QR code in person to connect on Mycelium."
+        NSMicrophoneUsageDescription: "Listen for a nearby friend's chime when connecting with Sound."
+        NSLocalNetworkUsageDescription: "Connect and share directly with nearby people on the same Wi-Fi or local link without needing internet."
+        NSBluetoothAlwaysUsageDescription: "Discover and share directly with nearby devices over Bluetooth."
+        NSPhotoLibraryUsageDescription: "Choose photos or videos to share in your posts, messages, or profile."
+        NSFaceIDUsageDescription: "Confirm it's you before viewing your account backup code."
+        NSCalendarsWriteOnlyAccessUsageDescription: "Add Mycelium events to your calendar."
+        NSBonjourServices:
+          - "_mycelium._udp"
+          - "_mycairshare._tcp"
+          - "_mycelium-near._tcp"
+          - "_mycelium-near._udp"
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight

@@ -1,0 +1,45 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Unified cargo-nextest scheduling profile for Mycelium's 15-crate root workspace:
+#   - Uses all logical pod/host CPUs (`test-threads = "num-cpus"`) while bounding
+#     concurrent heavy multi-node / live-UDP test groups via `test-groups`.
+#   - Schedules long-pole multi-node E2E matrices immediately (`priority = 100`) so
+#     they overlap fast unit tests and never dangle at the tail of the run.
+#   - Reserves 2 slots per multi-node E2E / Argon2id+Wasmtime integration test so
+#     live UDP relay & ARQ timers always have deterministic CPU headroom.
+
+[profile.default]
+fail-fast = false
+test-threads = "num-cpus"
+
+[test-groups.heavy-e2e]
+max-threads = 8
+
+[test-groups.live-mesh]
+max-threads = 12
+
+[[profile.default.overrides]]
+filter = 'binary(exhaustive_feature_scenario_e2e) | binary(two_engine_replaceability_e2e) | binary(negative_trust_and_tribunals)'
+test-group = 'heavy-e2e'
+priority = 100
+threads-required = 2
+
+[[profile.default.overrides]]
+filter = 'binary(heterogeneous_2000_peer_scaling)'
+test-group = 'heavy-e2e'
+priority = 90
+threads-required = 2
+
+[[profile.default.overrides]]
+filter = 'binary(node_integration)'
+priority = 100
+threads-required = 2
+
+[[profile.default.overrides]]
+filter = 'binary(fabric_osc_custody_and_iblt) | binary(fabric_apk_dht_and_trace) | binary(fabric_typestate_and_vault)'
+test-group = 'live-mesh'
+priority = 60
+
+[[profile.default.overrides]]
+filter = 'package(mycelium-ui) & not (binary(exhaustive_feature_scenario_e2e) | binary(two_engine_replaceability_e2e) | binary(negative_trust_and_tribunals) | binary(heterogeneous_2000_peer_scaling) | binary(fabric_osc_custody_and_iblt) | binary(fabric_apk_dht_and_trace) | binary(fabric_typestate_and_vault))'
+test-group = 'live-mesh'
+priority = 30

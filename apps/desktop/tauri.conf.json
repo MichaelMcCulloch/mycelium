@@ -1,0 +1,99 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Mycelium",
+  "version": "1.2.0",
+  "identifier": "org.mycelium.desktop",
+  "build": {
+    "frontendDist": "../../crates/mycelium-ui/assets"
+  },
+  "app": {
+    "withGlobalTauri": false,
+    "windows": [
+      {
+        "label": "main-shell",
+        "title": "Mycelium",
+        "width": 1280,
+        "height": 840,
+        "minWidth": 360,
+        "minHeight": 560,
+        "resizable": true,
+        "visible": true
+      },
+      {
+        "label": "vault-admin",
+        "title": "Mycelium — Backup & Account Safety",
+        "width": 520,
+        "height": 640,
+        "minWidth": 360,
+        "minHeight": 480,
+        "resizable": false,
+        "visible": false
+      }
+    ],
+    "security": {
+      "csp": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' mycblob:; media-src 'self' mycblob:; font-src 'self'; connect-src ipc: http://ipc.localhost; frame-src 'none'; child-src 'none'; object-src 'none'; require-trusted-types-for 'script'; trusted-types mycelium-ui-policy",
+      "assetProtocol": {
+        "enable": false,
+        "scope": []
+      },
+      "dangerousDisableAssetCspModification": false,
+      "capabilities": [
+        "main-shell",
+        "vault-admin"
+      ]
+    }
+  },
+  "bundle": {
+    "active": true,
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "targets": [
+      "msi",
+      "nsis",
+      "dmg",
+      "app",
+      "appimage",
+      "deb"
+    ],
+    "category": "SocialNetworking",
+    "shortDescription": "Calm, private social space for your real friends",
+    "longDescription": "Share moments, message friends, and RSVP to events with automatic device-protected privacy.",
+    "windows": {
+      "webviewInstallMode": {
+        "type": "downloadBootstrapper",
+        "silent": true
+      },
+      "wix": {
+        "language": "en-US"
+      },
+      "nsis": {
+        "installMode": "currentUser"
+      }
+    },
+    "macOS": {
+      "minimumSystemVersion": "13.0",
+      "hardenedRuntime": true
+    },
+    "linux": {
+      "deb": {
+        "section": "net",
+        "priority": "optional"
+      },
+      "appimage": {
+        "bundleMediaFramework": false
+      }
+    }
+  },
+  "plugins": {
+    "mycblob": {
+      "scheme": "mycblob",
+      "rangeRequests": true,
+      "zeroIframes": true
+    }
+  }
+}

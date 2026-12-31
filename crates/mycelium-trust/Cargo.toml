@@ -1,0 +1,17 @@
+[package]
+name = "mycelium-trust"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+license = "AGPL-3.0-or-later"
+description = "Web-of-trust, social attestation, and revocation scoring for Mycelium"
+
+[dependencies]
+bao-tree.workspace = true
+blake3.workspace = true
+ciborium.workspace = true
+mycelium-crypto.workspace = true
+serde.workspace = true
+serde_bytes.workspace = true
+thiserror.workspace = true

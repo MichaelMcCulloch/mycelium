@@ -1,0 +1,74 @@
+# Assumes cluster-wide default-deny and kube-dns egress are enforced by a
+# cluster-level CiliumClusterwideNetworkPolicy.
+#
+# Mobile & LAN peers reach mycelium-relay through gateway-udp (Cilium Gateway API
+# UDPRoute on its own dedicated UDP Gateway VIP, e.g. RFC 5737 192.0.2.5).
+#
+# Defense-in-depth egress lockdown:
+#   - Zero pod-to-cluster UDP or TCP lateral movement (`cluster` entity denied)
+#   - Zero TCP egress except kube-dns (53/TCP via clusterwide CCNP)
+#   - UDP egress restricted strictly to public WAN CIDRs (blocking RFC1918
+#     10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16, 11.0.0.0/8, CGNAT 100.64.0.0/10,
+#     loopback, link-local, and IPv6 ULA/link-local). Environment-specific LAN/VLAN
+#     carve-outs should be applied in a Kustomize GitOps overlay rather than base.
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: mycelium-relay
+spec:
+  endpointSelector:
+    matchLabels:
+      app.kubernetes.io/name: mycelium
+      app.kubernetes.io/component: relay
+  ingress:
+    - fromEntities:
+        - world
+        - ingress
+        - host
+        - remote-node
+        - cluster
+      toPorts:
+        - ports:
+            - port: "42819"
+              protocol: UDP
+    - fromEntities:
+        - host
+        - remote-node
+      toPorts:
+        - ports:
+            - port: "8080"
+              protocol: TCP
+    - fromEndpoints:
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: prometheus
+            k8s:app.kubernetes.io/name: prometheus
+      toPorts:
+        - ports:
+            - port: "8080"
+              protocol: TCP
+  egress:
+    - toCIDRSet:
+        - cidr: 0.0.0.0/0
+          except:
+            - 10.0.0.0/8
+            - 11.0.0.0/8
+            - 100.64.0.0/10
+            - 127.0.0.0/8
+            - 169.254.0.0/16
+            - 172.16.0.0/12
+            - 192.168.0.0/16
+      toPorts:
+        - ports:
+            - port: "1024"
+              endPort: 65535
+              protocol: UDP
+    - toCIDRSet:
+        - cidr: ::/0
+          except:
+            - fc00::/7
+            - fe80::/10
+      toPorts:
+        - ports:
+            - port: "1024"
+              endPort: 65535
+              protocol: UDP

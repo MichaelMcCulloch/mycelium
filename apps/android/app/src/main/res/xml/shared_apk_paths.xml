@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <cache-path name="shared_apk" path="shared_apk/" />
+    <cache-path name="shared_posts" path="shared_posts/" />
+    <cache-path name="shared_media" path="shared_media/" />
+    <cache-path name="calendar_ics" path="ics/" />
+</paths>

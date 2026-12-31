@@ -1,0 +1,16 @@
+[package]
+name = "mycelium-bgp"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+license = "AGPL-3.0-or-later"
+description = "Overlay BGP-inspired path vector routing, valley-free policy, and flap damping for Mycelium"
+
+[dependencies]
+ciborium.workspace = true
+mycelium-crypto.workspace = true
+mycelium-trust.workspace = true
+serde.workspace = true
+serde_bytes.workspace = true
+thiserror.workspace = true

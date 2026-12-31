@@ -1,0 +1,25 @@
+[package]
+name = "mycelium-vault"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+license = "AGPL-3.0-or-later"
+description = "Encrypted local secret vault backed by mycelium-sys-enclave and redb"
+
+[dependencies]
+bao-tree.workspace = true
+blake3.workspace = true
+bytes.workspace = true
+ciborium.workspace = true
+hex.workspace = true
+mycelium-crypto.workspace = true
+mycelium-keystore.workspace = true
+mycelium-sys-enclave.workspace = true
+rand.workspace = true
+rand_core.workspace = true
+redb.workspace = true
+serde.workspace = true
+serde_bytes.workspace = true
+thiserror.workspace = true
+zeroize.workspace = true

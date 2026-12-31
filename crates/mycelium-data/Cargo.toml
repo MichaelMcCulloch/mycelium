@@ -1,0 +1,25 @@
+[package]
+name = "mycelium-data"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+license = "AGPL-3.0-or-later"
+description = "Content-addressed blob streaming (bao-tree), 6NF relational-lattice store, spacetime capsules, and MBML ledger for Mycelium"
+
+[dependencies]
+bao-tree.workspace = true
+blake3.workspace = true
+ciborium.workspace = true
+hex.workspace = true
+mycelium-caps.workspace = true
+mycelium-crypto.workspace = true
+mycelium-trust.workspace = true
+mycelium-vault.workspace = true
+ruzstd.workspace = true
+serde.workspace = true
+serde_bytes.workspace = true
+serde_json.workspace = true
+subtle.workspace = true
+thiserror.workspace = true
+zeroize.workspace = true

@@ -1,0 +1,724 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <path id="emblem-contour" fill-rule="evenodd" clip-rule="evenodd" d="
+      M2005 174
+      C2074 174 2134 218 2162 276
+      C2207 370 2199 509 2199 614
+      C2199 650 2201 678 2225 679
+      C2249 680 2297 647 2322 615
+      C2369 552 2368 477 2414 415
+      C2450 368 2499 340 2550 340
+      C2615 340 2665 385 2667 449
+      C2671 543 2596 613 2506 683
+      C2375 786 2262 880 2184 1024
+      C2180 1147 2312 1253 2480 1351
+      C2611 1428 2746 1513 2844 1571
+      C2917 1584 2971 1500 3005 1409
+      C3041 1312 3054 1202 3058 1100
+      C3062 1018 3065 942 3120 886
+      C3148 858 3184 843 3224 843
+      C3292 843 3346 900 3348 968
+      C3353 1057 3308 1133 3265 1217
+      C3224 1297 3204 1355 3191 1443
+      C3180 1516 3186 1599 3218 1589
+      C3304 1548 3349 1472 3385 1384
+      C3431 1273 3481 1197 3575 1195
+      C3648 1193 3704 1253 3709 1323
+      C3716 1423 3640 1505 3558 1569
+      C3492 1622 3395 1690 3362 1760
+      C3350 1785 3352 1803 3376 1811
+      C3451 1839 3596 1789 3674 1786
+      C3775 1781 3852 1833 3856 1922
+      C3861 2004 3803 2058 3712 2068
+      C3599 2080 3496 2039 3380 2003
+      C3220 1953 3105 1952 2990 1928
+      C2965 2002 2910 2103 2885 2183
+      C2860 2307 2929 2442 3026 2525
+      C3143 2626 3286 2676 3439 2692
+      C3546 2705 3654 2701 3708 2775
+      C3755 2838 3730 2919 3662 2952
+      C3576 2993 3475 2952 3409 2908
+      C3346 2865 3300 2840 3240 2828
+      C3193 2818 3164 2825 3167 2855
+      C3173 2917 3252 2991 3309 3050
+      C3377 3122 3427 3205 3423 3294
+      C3420 3382 3362 3452 3281 3457
+      C3191 3464 3125 3406 3107 3278
+      C3096 3202 3092 3126 3060 3036
+      C3021 2924 2958 2828 2872 2767
+      C2775 2697 2615 2666 2494 2717
+      C2434 2788 2376 2855 2319 2927
+      C2292 3001 2341 3071 2419 3130
+      C2508 3197 2627 3237 2735 3292
+      C2833 3342 2900 3400 2944 3504
+      C2990 3612 2967 3717 2874 3767
+      C2792 3811 2697 3786 2650 3704
+      C2619 3650 2616 3606 2571 3534
+      C2510 3435 2409 3398 2290 3370
+      C2174 3347 2070 3304 1974 3239
+      C1908 3309 1844 3412 1818 3514
+      C1794 3613 1815 3663 1826 3746
+      C1843 3856 1779 3921 1681 3921
+      C1598 3921 1529 3871 1514 3796
+      C1493 3685 1563 3572 1622 3477
+      C1661 3413 1691 3358 1681 3311
+      C1563 3327 1463 3371 1390 3439
+      C1321 3502 1280 3569 1205 3587
+      C1126 3606 1061 3588 1038 3521
+      C1008 3436 1067 3344 1150 3286
+      C1252 3214 1373 3196 1488 3164
+      C1597 3138 1682 3099 1765 3043
+      C1703 2972 1650 2898 1610 2824
+      C1572 2758 1546 2705 1517 2684
+      C1438 2632 1369 2580 1301 2525
+      C1255 2538 1210 2627 1166 2707
+      C1080 2868 1001 3021 952 3199
+      C926 3291 904 3390 816 3430
+      C740 3465 661 3435 638 3364
+      C609 3277 675 3185 743 3111
+      C799 3050 839 2998 858 2933
+      C870 2892 867 2867 833 2869
+      C779 2871 721 2910 675 2951
+      C611 3008 548 3060 462 3063
+      C386 3066 337 3017 337 2957
+      C335 2870 401 2815 492 2790
+      C571 2768 635 2761 730 2721
+      C864 2664 973 2574 1002 2427
+      C1022 2348 1002 2277 945 2229
+      C818 2145 680 2101 566 2114
+      C458 2121 394 2163 308 2157
+      C232 2152 177 2096 177 2022
+      C175 1929 252 1853 339 1834
+      C471 1805 648 1853 784 1900
+      C880 1932 967 1967 1042 1998
+      C1040 1944 1044 1886 1054 1844
+      C1027 1802 975 1763 922 1732
+      C818 1673 705 1648 603 1650
+      C518 1649 457 1659 375 1648
+      C285 1637 226 1572 226 1494
+      C225 1407 295 1326 387 1324
+      C489 1321 549 1383 625 1445
+      C673 1482 729 1497 763 1489
+      C796 1483 791 1452 778 1410
+      C751 1324 700 1271 627 1218
+      C552 1164 513 1106 514 1034
+      C514 952 574 872 662 870
+      C746 868 794 945 821 1027
+      C846 1104 861 1154 910 1240
+      C962 1333 1021 1396 1090 1426
+      C1157 1457 1246 1464 1308 1442
+      C1441 1333 1641 1235 1765 1128
+      C1794 1094 1815 1045 1815 1000
+      C1816 886 1688 809 1522 737
+      C1404 689 1326 653 1326 559
+      C1326 475 1398 391 1493 391
+      C1570 391 1621 443 1665 508
+      C1713 581 1744 612 1823 656
+      C1898 698 1948 741 1981 739
+      C2002 738 2013 722 2013 693
+      C2013 623 1986 553 1949 503
+      C1905 448 1846 396 1846 315
+      C1846 237 1920 174 2005 174 Z
+      M1449 1731
+      C1414 1785 1443 1850 1486 1921
+      C1556 2038 1598 2137 1642 2257
+      C1682 2366 1701 2420 1725 2455
+      C1831 2516 1936 2533 2057 2519
+      C2202 2506 2316 2450 2415 2350
+      C2452 2307 2490 2250 2517 2205
+      C2557 2067 2477 1877 2402 1765
+      C2318 1640 2219 1600 2099 1593
+      C1980 1582 1883 1620 1754 1645
+      C1643 1666 1525 1697 1449 1731 Z"/>
+    <clipPath id="emblem-cutouts" clipPathUnits="userSpaceOnUse">
+      <use xlink:href="#emblem-contour" clip-rule="evenodd"/>
+    </clipPath>
+
+    <path id="left-azure-fork-form" d="
+      M1054 1844
+      C1027 1802 975 1763 922 1732
+      C818 1673 705 1648 603 1650
+      C518 1649 457 1659 375 1648
+      C285 1637 226 1572 226 1494
+      C225 1407 295 1326 387 1324
+      C489 1321 549 1383 625 1445
+      C673 1482 729 1497 763 1489
+      C796 1483 791 1452 778 1410
+      C751 1324 700 1271 627 1218
+      C552 1164 513 1106 514 1034
+      C514 952 574 872 662 870
+      C746 868 794 945 821 1027
+      C846 1104 861 1154 910 1240
+      C962 1333 1021 1396 1090 1426
+      C1157 1457 1246 1464 1308 1442
+      C1377 1506 1288 1685 1197 1786
+      C1143 1846 1084 1876 1054 1844 Z"/>
+    <path id="sky-blue-crest-form" d="
+      M1765 1128
+      C1794 1094 1815 1045 1815 1000
+      C1816 886 1688 809 1522 737
+      C1404 689 1326 653 1326 559
+      C1326 475 1398 391 1493 391
+      C1570 391 1621 443 1665 508
+      C1713 581 1744 612 1823 656
+      C1898 698 1948 741 1981 739
+      C2002 738 2013 722 2013 693
+      C2065 857 2028 1035 1765 1128 Z"/>
+    <path id="violet-upright-form" d="
+      M2844 1571
+      C2917 1584 2971 1500 3005 1409
+      C3041 1312 3054 1202 3058 1100
+      C3062 1018 3065 942 3120 886
+      C3148 858 3184 843 3224 843
+      C3292 843 3346 900 3348 968
+      C3353 1057 3308 1133 3265 1217
+      C3224 1297 3204 1355 3191 1443
+      C3180 1516 3186 1599 3218 1589
+      C3100 1671 2937 1670 2844 1571 Z"/>
+    <path id="lower-cobalt-fork-form" d="
+      M945 2229
+      C1076 2267 1242 2390 1329 2503 L1301 2525
+      C1255 2538 1210 2627 1166 2707
+      C1080 2868 1001 3021 952 3199
+      C926 3291 904 3390 816 3430
+      C740 3465 661 3435 638 3364
+      C609 3277 675 3185 743 3111
+      C799 3050 839 2998 858 2933
+      C870 2892 867 2867 833 2869
+      C779 2871 721 2910 675 2951
+      C611 3008 548 3060 462 3063
+      C386 3066 337 3017 337 2957
+      C335 2870 401 2815 492 2790
+      C571 2768 635 2761 730 2721
+      C864 2664 973 2574 1002 2427
+      C1022 2348 1002 2277 945 2229 Z"/>
+    <path id="coral-fork-form" d="
+      M2885 2183
+      C2860 2307 2929 2442 3026 2525
+      C3143 2626 3286 2676 3439 2692
+      C3546 2705 3654 2701 3708 2775
+      C3755 2838 3730 2919 3662 2952
+      C3576 2993 3475 2952 3409 2908
+      C3346 2865 3300 2840 3240 2828
+      C3193 2818 3164 2825 3167 2855
+      C3173 2917 3252 2991 3309 3050
+      C3377 3122 3427 3205 3423 3294
+      C3420 3382 3362 3452 3281 3457
+      C3191 3464 3125 3406 3107 3278
+      C3096 3202 3092 3126 3060 3036
+      C3021 2924 2958 2828 2872 2767
+      C2775 2697 2615 2666 2494 2717
+      C2573 2571 2711 2369 2839 2203 Z"/>
+    <path id="rose-drop-form" d="
+      M2319 2927
+      C2292 3001 2341 3071 2419 3130
+      C2508 3197 2627 3237 2735 3292
+      C2833 3342 2900 3400 2944 3504
+      C2990 3612 2967 3717 2874 3767
+      C2792 3811 2697 3786 2650 3704
+      C2619 3650 2616 3606 2571 3534
+      C2510 3435 2409 3398 2290 3370
+      C2174 3347 2070 3304 1974 3239
+      C2059 3144 2153 3044 2286 2928 Z"/>
+    <path id="plum-drop-form" d="
+      M1974 3239
+      C1908 3309 1844 3412 1818 3514
+      C1794 3613 1815 3663 1826 3746
+      C1843 3856 1779 3921 1681 3921
+      C1598 3921 1529 3871 1514 3796
+      C1493 3685 1563 3572 1622 3477
+      C1661 3413 1691 3358 1681 3311
+      C1759 3260 1881 3221 1974 3239 Z"/>
+
+    <path id="upper-indigo-turn-form" d="
+      M1414 1780
+      C1569 1550 1785 1465 1922 1330
+      C2062 1442 2209 1530 2320 1590
+      C2428 1651 2543 1729 2652 1787
+      C2666 1941 2615 2102 2496 2244
+      L2441 2179 2132 1740 1623 1799 Z"/>
+    <path id="left-indigo-turn-form" d="
+      M1289 2231
+      C1300 1994 1356 1825 1454 1715
+      C1470 1759 1499 1870 1557 1942
+      L1780 2499 C1617 2463 1421 2264 1289 2231 Z"/>
+    <path id="low-indigo-turn-form" d="
+      M1517 2684
+      C1719 2710 1916 2740 2079 2802
+      L1987 3020 1765 3043
+      C1703 2972 1650 2898 1610 2824
+      C1572 2758 1546 2705 1517 2684 Z"/>
+
+    <path id="blue-crossing-form" d="
+      M177 2022
+      C175 1929 252 1853 339 1834
+      C471 1805 648 1853 784 1900
+      C880 1932 967 1967 1042 1998
+      C1142 2038 1238 2084 1334 2153
+      C1478 2254 1594 2375 1725 2455
+      C1831 2516 1936 2533 2057 2519
+      C2202 2506 2316 2450 2415 2350
+      C2390 2455 2274 2703 2081 2825
+      C2065 2826 2048 2826 2033 2826
+      C1819 2827 1653 2773 1517 2684
+      C1438 2632 1369 2580 1301 2525
+      C1175 2419 1088 2332 945 2229
+      C818 2145 680 2101 566 2114
+      C458 2121 394 2163 308 2157
+      C232 2152 177 2096 177 2022 Z"/>
+    <path id="rising-orchid-crossing-form" d="
+      M2626 1768
+      C2748 1819 2870 1881 3000 1900
+      C2998 1910 2994 1919 2990 1928
+      C2965 2002 2910 2103 2885 2183
+      C2856 2275 2793 2352 2737 2427
+      C2664 2526 2580 2617 2494 2717
+      C2434 2788 2376 2855 2319 2927
+      C2208 3066 2103 3172 1974 3239
+      C1879 3291 1792 3298 1681 3311
+      C1563 3327 1463 3371 1390 3439
+      C1321 3502 1280 3569 1205 3587
+      C1126 3606 1061 3588 1038 3521
+      C1008 3436 1067 3344 1150 3286
+      C1252 3214 1373 3196 1488 3164
+      C1597 3138 1682 3099 1765 3043
+      C1870 2983 1960 2907 2033 2826
+      C2158 2679 2273 2520 2415 2350
+      C2452 2307 2490 2250 2517 2205
+      C2589 2081 2641 1932 2630 1797 Z"/>
+    <path id="right-fuchsia-crossing-form" d="
+      M2184 1024
+      C2180 1147 2312 1253 2480 1351
+      C2611 1428 2746 1513 2844 1571
+      C2957 1637 3078 1669 3218 1589
+      C3304 1548 3349 1472 3385 1384
+      C3431 1273 3481 1197 3575 1195
+      C3648 1193 3704 1253 3709 1323
+      C3716 1423 3640 1505 3558 1569
+      C3492 1622 3395 1690 3362 1760
+      C3350 1785 3352 1803 3376 1811
+      C3451 1839 3596 1789 3674 1786
+      C3775 1781 3852 1833 3856 1922
+      C3861 2004 3803 2058 3712 2068
+      C3599 2080 3496 2039 3380 2003
+      C3220 1953 3105 1952 2990 1928
+      C2865 1905 2748 1856 2630 1797
+      C2520 1741 2413 1670 2317 1609
+      C2157 1504 2026 1448 1929 1347
+      C1875 1297 1880 1259 1935 1171
+      C2011 1080 2139 1020 2184 1024 Z"/>
+    <path id="rising-aqua-crossing-form" d="
+      M1042 1998
+      C1040 1944 1044 1886 1054 1844
+      C1085 1706 1184 1546 1308 1442
+      C1441 1333 1641 1235 1765 1128
+      C1898 1018 2004 886 2013 693
+      C2013 623 1986 553 1949 503
+      C1905 448 1846 396 1846 315
+      C1846 237 1920 174 2005 174
+      C2074 174 2134 218 2162 276
+      C2207 370 2199 509 2199 614
+      C2199 650 2201 678 2225 679
+      C2249 680 2297 647 2322 615
+      C2369 552 2368 477 2414 415
+      C2450 368 2499 340 2550 340
+      C2615 340 2665 385 2667 449
+      C2671 543 2596 613 2506 683
+      C2375 786 2262 880 2184 1024
+      C2117 1148 2039 1256 1929 1347
+      C1777 1474 1564 1548 1449 1731
+      C1373 1844 1328 1995 1334 2153
+      C1238 2084 1142 2038 1042 1998 Z"/>
+
+    <linearGradient id="azure-fork-color" gradientUnits="userSpaceOnUse" x1="419" y1="976" x2="1210" y2="1732">
+      <stop stop-color="#38bdf8"/>
+      <stop offset=".18" stop-color="#22b8f6"/>
+      <stop offset=".36" stop-color="#159ff8"/>
+      <stop offset=".56" stop-color="#1185fe"/>
+      <stop offset=".74" stop-color="#0a6ce8"/>
+      <stop offset=".89" stop-color="#0855c9"/>
+      <stop offset="1" stop-color="#0742a8"/>
+    </linearGradient>
+    <radialGradient id="azure-fork-recess" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(1197 1740) rotate(29) scale(256 365)">
+      <stop stop-color="#04286e" stop-opacity=".78"/>
+      <stop offset=".47" stop-color="#06368a" stop-opacity=".49"/>
+      <stop offset="1" stop-color="#0a4eb8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="sky-crest-color" gradientUnits="userSpaceOnUse" x1="1400" y1="416" x2="1931" y2="1046">
+      <stop stop-color="#4cc9f8"/>
+      <stop offset=".21" stop-color="#2bbaf6"/>
+      <stop offset=".42" stop-color="#18a3f8"/>
+      <stop offset=".63" stop-color="#1185fe"/>
+      <stop offset=".81" stop-color="#0c6CE8"/>
+      <stop offset=".94" stop-color="#0952c6"/>
+      <stop offset="1" stop-color="#083ea3"/>
+    </linearGradient>
+    <radialGradient id="sky-crest-fold" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(1995 885) rotate(28) scale(156 276)">
+      <stop stop-color="#052c78" stop-opacity=".88"/>
+      <stop offset=".45" stop-color="#083b96" stop-opacity=".54"/>
+      <stop offset="1" stop-color="#0c4fb8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="violet-upright-color" gradientUnits="userSpaceOnUse" x1="3103" y1="849" x2="3233" y2="1640">
+      <stop stop-color="#f8fafc"/>
+      <stop offset=".26" stop-color="#e2e8f0"/>
+      <stop offset=".54" stop-color="#cbd5e1"/>
+      <stop offset=".79" stop-color="#94a3b8"/>
+      <stop offset=".94" stop-color="#64748b"/>
+      <stop offset="1" stop-color="#475569"/>
+    </linearGradient>
+    <radialGradient id="violet-upright-sheen" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(3095 1035) rotate(22) scale(165 335)">
+      <stop stop-color="#ffffff" stop-opacity=".88"/>
+      <stop offset=".57" stop-color="#f1f5f9" stop-opacity=".45"/>
+      <stop offset="1" stop-color="#e2e8f0" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="violet-upright-recess" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(3015 1656) rotate(10) scale(266 122)">
+      <stop stop-color="#1e293b" stop-opacity=".80"/>
+      <stop offset="1" stop-color="#475569" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="cobalt-fork-color" gradientUnits="userSpaceOnUse" x1="1078" y1="2280" x2="732" y2="3451">
+      <stop stop-color="#072f82"/>
+      <stop offset=".23" stop-color="#0b4ec2"/>
+      <stop offset=".49" stop-color="#1174eb"/>
+      <stop offset=".7" stop-color="#1d9bf0"/>
+      <stop offset=".86" stop-color="#56b4f8"/>
+      <stop offset="1" stop-color="#93ccf8"/>
+    </linearGradient>
+    <radialGradient id="cobalt-fork-recess" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(1147 2380) rotate(44) scale(325 121)">
+      <stop stop-color="#041c54" stop-opacity=".85"/>
+      <stop offset=".52" stop-color="#07276e" stop-opacity=".48"/>
+      <stop offset="1" stop-color="#0b3b96" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="cobalt-fork-side-light" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(458 2854) rotate(-30) scale(418 208)">
+      <stop stop-color="#60b8ff" stop-opacity=".65"/>
+      <stop offset=".62" stop-color="#389dfa" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#1185fe" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="coral-fork-color" gradientUnits="userSpaceOnUse" x1="2767" y1="2420" x2="3628" y2="3134">
+      <stop stop-color="#475569"/>
+      <stop offset=".2" stop-color="#64748b"/>
+      <stop offset=".41" stop-color="#94a3b8"/>
+      <stop offset=".63" stop-color="#cbd5e1"/>
+      <stop offset=".82" stop-color="#e2e8f0"/>
+      <stop offset="1" stop-color="#f8fafc"/>
+    </linearGradient>
+    <radialGradient id="coral-fork-recess" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(2685 2420) rotate(-51) scale(466 205)">
+      <stop stop-color="#1e293b" stop-opacity=".92"/>
+      <stop offset=".42" stop-color="#334155" stop-opacity=".70"/>
+      <stop offset=".78" stop-color="#475569" stop-opacity=".28"/>
+      <stop offset="1" stop-color="#64748b" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="coral-fork-east-glow" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(3715 2891) rotate(11) scale(284 203)">
+      <stop stop-color="#ffffff" stop-opacity=".95"/>
+      <stop offset=".42" stop-color="#f1f5f9" stop-opacity=".70"/>
+      <stop offset="1" stop-color="#e2e8f0" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="coral-fork-south-glow" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(3382 3404) rotate(48) scale(323 193)">
+      <stop stop-color="#ffffff" stop-opacity=".90"/>
+      <stop offset=".57" stop-color="#f1f5f9" stop-opacity=".60"/>
+      <stop offset="1" stop-color="#cbd5e1" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="rose-drop-color" gradientUnits="userSpaceOnUse" x1="2110" y1="3132" x2="2926" y2="3709">
+      <stop stop-color="#475569"/>
+      <stop offset=".25" stop-color="#64748b"/>
+      <stop offset=".5" stop-color="#94a3b8"/>
+      <stop offset=".73" stop-color="#cbd5e1"/>
+      <stop offset="1" stop-color="#f1f5f9"/>
+    </linearGradient>
+    <radialGradient id="rose-drop-fold" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(2202 3032) rotate(-35) scale(372 222)">
+      <stop stop-color="#1e293b" stop-opacity=".88"/>
+      <stop offset=".4" stop-color="#334155" stop-opacity=".72"/>
+      <stop offset="1" stop-color="#475569" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="plum-drop-color" gradientUnits="userSpaceOnUse" x1="1645" y1="3275" x2="1773" y2="3896">
+      <stop stop-color="#1e4b9b"/>
+      <stop offset=".3" stop-color="#356fd4"/>
+      <stop offset=".59" stop-color="#6ba3eb"/>
+      <stop offset=".8" stop-color="#abc7e8"/>
+      <stop offset="1" stop-color="#dbe5f0"/>
+    </linearGradient>
+    <radialGradient id="plum-drop-fold" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(1852 3231) rotate(-21) scale(268 157)">
+      <stop stop-color="#0f295c" stop-opacity=".82"/>
+      <stop offset=".51" stop-color="#1a3b7a" stop-opacity=".52"/>
+      <stop offset="1" stop-color="#2b549e" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="upper-indigo-color" gradientUnits="userSpaceOnUse" x1="1550" y1="1662" x2="2513" y2="1914">
+      <stop stop-color="#0c479e"/>
+      <stop offset=".36" stop-color="#155bc0"/>
+      <stop offset=".64" stop-color="#2c5d9e"/>
+      <stop offset=".82" stop-color="#3b5978"/>
+      <stop offset="1" stop-color="#334155"/>
+    </linearGradient>
+    <radialGradient id="upper-indigo-blue-reflection" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(1910 1616) rotate(-13) scale(304 159)">
+      <stop stop-color="#2892ff" stop-opacity=".92"/>
+      <stop offset=".41" stop-color="#1185fe" stop-opacity=".80"/>
+      <stop offset="1" stop-color="#0c64d6" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="upper-indigo-violet-reflection" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(2467 1992) rotate(63) scale(265 108)">
+      <stop stop-color="#94a3b8" stop-opacity=".90"/>
+      <stop offset=".49" stop-color="#64748b" stop-opacity=".68"/>
+      <stop offset="1" stop-color="#475569" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="upper-indigo-recess" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(2344 1579) rotate(32) scale(581 168)">
+      <stop stop-color="#0b1f47" stop-opacity=".90"/>
+      <stop offset=".46" stop-color="#162d59" stop-opacity=".62"/>
+      <stop offset="1" stop-color="#243b63" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="left-indigo-color" gradientUnits="userSpaceOnUse" x1="1323" y1="2050" x2="1698" y2="2085">
+      <stop stop-color="#082d73"/>
+      <stop offset=".41" stop-color="#0d47a1"/>
+      <stop offset=".76" stop-color="#1363cf"/>
+      <stop offset="1" stop-color="#1053b5"/>
+    </linearGradient>
+    <radialGradient id="left-indigo-reflection" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(1527 2055) rotate(63) scale(306 143)">
+      <stop stop-color="#1d9bf0" stop-opacity=".90"/>
+      <stop offset=".55" stop-color="#1185fe" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#0b57bf" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="low-indigo-color" gradientUnits="userSpaceOnUse" x1="1663" y1="2963" x2="1932" y2="2798">
+      <stop stop-color="#64748b"/>
+      <stop offset=".39" stop-color="#475569"/>
+      <stop offset=".73" stop-color="#27364f"/>
+      <stop offset="1" stop-color="#17253d"/>
+    </linearGradient>
+
+    <linearGradient id="blue-crossing-color" gradientUnits="userSpaceOnUse" x1="268" y1="1922" x2="2261" y2="2754">
+      <stop stop-color="#29b6f6"/>
+      <stop offset=".18" stop-color="#179ef8"/>
+      <stop offset=".35" stop-color="#1185fe"/>
+      <stop offset=".48" stop-color="#2d96fa"/>
+      <stop offset=".59" stop-color="#62b3f8"/>
+      <stop offset=".7" stop-color="#9bcdf7"/>
+      <stop offset=".8" stop-color="#bfd8ee"/>
+      <stop offset=".9" stop-color="#8ea4bc"/>
+      <stop offset="1" stop-color="#475569"/>
+    </linearGradient>
+    <radialGradient id="blue-crossing-aqua-sheen" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(1247 2188) rotate(33) scale(719 128)">
+      <stop stop-color="#8be0ff" stop-opacity=".90"/>
+      <stop offset=".43" stop-color="#5ec8fa" stop-opacity=".73"/>
+      <stop offset=".77" stop-color="#38aff8" stop-opacity=".30"/>
+      <stop offset="1" stop-color="#1d9bf0" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="blue-crossing-face-light" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(1460 2362) rotate(36) scale(511 172)">
+      <stop stop-color="#b8e6ff" stop-opacity=".60"/>
+      <stop offset=".53" stop-color="#8ccdfa" stop-opacity=".34"/>
+      <stop offset="1" stop-color="#60b2f7" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="blue-crossing-lilac-sheen" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(1771 2493) rotate(24) scale(417 101)">
+      <stop stop-color="#f1f5f9" stop-opacity=".65"/>
+      <stop offset=".5" stop-color="#cbd5e1" stop-opacity=".38"/>
+      <stop offset="1" stop-color="#94a3b8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="blue-crossing-underpass" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(2205 2788) rotate(-46) scale(374 188)">
+      <stop stop-color="#1e293b" stop-opacity=".88"/>
+      <stop offset=".5" stop-color="#334155" stop-opacity=".56"/>
+      <stop offset="1" stop-color="#475569" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="orchid-crossing-color" gradientUnits="userSpaceOnUse" x1="1090" y1="3526" x2="2786" y2="2039">
+      <stop stop-color="#2589f5"/>
+      <stop offset=".15" stop-color="#4ca3f8"/>
+      <stop offset=".265" stop-color="#85c0f7"/>
+      <stop offset=".38" stop-color="#bdd6ec"/>
+      <stop offset=".49" stop-color="#d8e2ec"/>
+      <stop offset=".59" stop-color="#e9eff5"/>
+      <stop offset=".72" stop-color="#f8fafc"/>
+      <stop offset=".81" stop-color="#f1f5f9"/>
+      <stop offset=".885" stop-color="#dce4ee"/>
+      <stop offset=".947" stop-color="#b0becf"/>
+      <stop offset=".99" stop-color="#78899e"/>
+      <stop offset="1" stop-color="#5b6b7f"/>
+    </linearGradient>
+    <radialGradient id="orchid-crossing-cool-sheen" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(1947 2918) rotate(-40) scale(581 131)">
+      <stop stop-color="#ffffff" stop-opacity=".85"/>
+      <stop offset=".47" stop-color="#f8fafc" stop-opacity=".58"/>
+      <stop offset=".78" stop-color="#e2e8f0" stop-opacity=".25"/>
+      <stop offset="1" stop-color="#cbd5e1" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="orchid-crossing-rose-sheen" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(2479 2625) rotate(-52) scale(553 122)">
+      <stop stop-color="#ffffff" stop-opacity=".96"/>
+      <stop offset=".38" stop-color="#ffffff" stop-opacity=".82"/>
+      <stop offset=".77" stop-color="#f1f5f9" stop-opacity=".30"/>
+      <stop offset="1" stop-color="#e2e8f0" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="orchid-crossing-underpass" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(2839 1882) rotate(19) scale(418 236)">
+      <stop stop-color="#1e293b" stop-opacity=".95"/>
+      <stop offset=".38" stop-color="#334155" stop-opacity=".78"/>
+      <stop offset=".72" stop-color="#475569" stop-opacity=".48"/>
+      <stop offset="1" stop-color="#64748b" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="fuchsia-crossing-color" gradientUnits="userSpaceOnUse" x1="2070" y1="1166" x2="3849" y2="1918">
+      <stop stop-color="#174ea6"/>
+      <stop offset=".125" stop-color="#3b82f6"/>
+      <stop offset=".255" stop-color="#93c5fd"/>
+      <stop offset=".385" stop-color="#d4e3f3"/>
+      <stop offset=".48" stop-color="#eef3f8"/>
+      <stop offset=".565" stop-color="#dde5ef"/>
+      <stop offset=".674" stop-color="#c2cedc"/>
+      <stop offset=".77" stop-color="#cfd9e5"/>
+      <stop offset=".883" stop-color="#e5ecf3"/>
+      <stop offset="1" stop-color="#f8fafc"/>
+    </linearGradient>
+    <radialGradient id="fuchsia-crossing-rose-sheen" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(2643 1670) rotate(30) scale(660 142)">
+      <stop stop-color="#ffffff" stop-opacity=".96"/>
+      <stop offset=".38" stop-color="#ffffff" stop-opacity=".80"/>
+      <stop offset=".72" stop-color="#f1f5f9" stop-opacity=".36"/>
+      <stop offset="1" stop-color="#e2e8f0" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="fuchsia-uplift-color" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(3529 1230) rotate(38) scale(256 561)">
+      <stop stop-color="#f1f5f9"/>
+      <stop offset=".37" stop-color="#e2e8f0" stop-opacity=".98"/>
+      <stop offset=".66" stop-color="#cbd5e1" stop-opacity=".83"/>
+      <stop offset="1" stop-color="#94a3b8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="fuchsia-east-tip-light" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(3832 1910) rotate(13) scale(266 210)">
+      <stop stop-color="#ffffff" stop-opacity=".95"/>
+      <stop offset=".55" stop-color="#f8fafc" stop-opacity=".58"/>
+      <stop offset="1" stop-color="#e2e8f0" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="fuchsia-crossing-underpass" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(2025 1156) rotate(37) scale(285 321)">
+      <stop stop-color="#0a2a6b" stop-opacity=".93"/>
+      <stop offset=".55" stop-color="#164396" stop-opacity=".70"/>
+      <stop offset="1" stop-color="#2b6cb0" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="aqua-crossing-color" gradientUnits="userSpaceOnUse" x1="1954" y1="174" x2="1680" y2="2205">
+      <stop stop-color="#38bdf8"/>
+      <stop offset=".125" stop-color="#1da8f8"/>
+      <stop offset=".26" stop-color="#1185fe"/>
+      <stop offset=".39" stop-color="#1c92f6"/>
+      <stop offset=".51" stop-color="#2cb3f6"/>
+      <stop offset=".61" stop-color="#38c3f8"/>
+      <stop offset=".69" stop-color="#24aaf5"/>
+      <stop offset=".775" stop-color="#1185fe"/>
+      <stop offset=".86" stop-color="#0b63d6"/>
+      <stop offset=".94" stop-color="#0844a6"/>
+      <stop offset="1" stop-color="#062c78"/>
+    </linearGradient>
+    <linearGradient id="crest-cobalt-color" gradientUnits="userSpaceOnUse" x1="2100" y1="538" x2="2646" y2="485">
+      <stop stop-color="#1185fe" stop-opacity="0"/>
+      <stop offset=".15" stop-color="#2b95fa" stop-opacity=".35"/>
+      <stop offset=".27" stop-color="#53aef8" stop-opacity=".72"/>
+      <stop offset=".49" stop-color="#8ecaf9" stop-opacity=".98"/>
+      <stop offset=".78" stop-color="#c8e3fb"/>
+      <stop offset="1" stop-color="#eaf3fc"/>
+    </linearGradient>
+    <radialGradient id="crest-cobalt-tip-light" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(2503 328) rotate(-16) scale(284 234)">
+      <stop stop-color="#ffffff" stop-opacity=".85"/>
+      <stop offset=".56" stop-color="#e8f3ff" stop-opacity=".58"/>
+      <stop offset="1" stop-color="#bae6fd" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="crest-aqua-tip-light" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(1852 251) rotate(-9) scale(370 363)">
+      <stop stop-color="#7dd3fc" stop-opacity=".72"/>
+      <stop offset=".55" stop-color="#38bdf8" stop-opacity=".42"/>
+      <stop offset="1" stop-color="#1185fe" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="crest-turn-shadow" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(2260 923) rotate(9) scale(234 321)">
+      <stop stop-color="#0c3d91" stop-opacity=".67"/>
+      <stop offset=".45" stop-color="#1055bd" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#1185fe" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="aqua-crossing-sheen" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(1663 1351) rotate(-37) scale(707 175)">
+      <stop stop-color="#7ee0ff" stop-opacity=".96"/>
+      <stop offset=".47" stop-color="#4cc9f8" stop-opacity=".85"/>
+      <stop offset=".76" stop-color="#29b2f6" stop-opacity=".52"/>
+      <stop offset="1" stop-color="#1185fe" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="aqua-crossing-face-light" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(1757 1397) rotate(-32) scale(459 135)">
+      <stop stop-color="#bae6fd" stop-opacity=".55"/>
+      <stop offset=".52" stop-color="#7dd3fc" stop-opacity=".36"/>
+      <stop offset="1" stop-color="#38bdf8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="aqua-crossing-underpass" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(1231 2190) rotate(23) scale(334 255)">
+      <stop stop-color="#041c54" stop-opacity=".97"/>
+      <stop offset=".44" stop-color="#072c7a" stop-opacity=".80"/>
+      <stop offset=".76" stop-color="#0b46ad" stop-opacity=".37"/>
+      <stop offset="1" stop-color="#1166d6" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="porcelain-rim" gradientUnits="userSpaceOnUse" x1="600" y1="600" x2="3600" y2="3500">
+      <stop offset="0" stop-color="#0b57d0" stop-opacity=".08"/>
+      <stop offset=".42" stop-color="#64748b" stop-opacity=".16"/>
+      <stop offset="1" stop-color="#64748b" stop-opacity=".30"/>
+    </linearGradient>
+  </defs>
+
+  <g id="interwoven-splash-emblem" transform="matrix(.25 0 0 .25 8.875 0)">
+    <g id="colored-ribbons" clip-path="url(#emblem-cutouts)">
+      <rect id="continuous-color-base" x="0" y="0" width="4025" height="4096" fill="#0f4c9c"/>
+      <g id="recessed-inner-turns">
+        <use xlink:href="#upper-indigo-turn-form" fill="url(#upper-indigo-color)"/>
+        <use xlink:href="#upper-indigo-turn-form" fill="url(#upper-indigo-blue-reflection)"/>
+        <use xlink:href="#upper-indigo-turn-form" fill="url(#upper-indigo-violet-reflection)"/>
+        <use xlink:href="#upper-indigo-turn-form" fill="url(#upper-indigo-recess)"/>
+        <use xlink:href="#left-indigo-turn-form" fill="url(#left-indigo-color)"/>
+        <use xlink:href="#left-indigo-turn-form" fill="url(#left-indigo-reflection)"/>
+        <use xlink:href="#low-indigo-turn-form" fill="url(#low-indigo-color)"/>
+      </g>
+      <g id="upper-left-azure-fork">
+        <use xlink:href="#left-azure-fork-form" fill="url(#azure-fork-color)"/>
+        <use xlink:href="#left-azure-fork-form" fill="url(#azure-fork-recess)"/>
+      </g>
+      <g id="top-left-sky-blue-lobe">
+        <use xlink:href="#sky-blue-crest-form" fill="url(#sky-crest-color)"/>
+        <use xlink:href="#sky-blue-crest-form" fill="url(#sky-crest-fold)"/>
+      </g>
+      <g id="right-upright-violet-lobe">
+        <use xlink:href="#violet-upright-form" fill="url(#violet-upright-color)"/>
+        <use xlink:href="#violet-upright-form" fill="url(#violet-upright-sheen)"/>
+        <use xlink:href="#violet-upright-form" fill="url(#violet-upright-recess)"/>
+      </g>
+      <g id="lower-left-cobalt-fork">
+        <use xlink:href="#lower-cobalt-fork-form" fill="url(#cobalt-fork-color)"/>
+        <use xlink:href="#lower-cobalt-fork-form" fill="url(#cobalt-fork-side-light)"/>
+        <use xlink:href="#lower-cobalt-fork-form" fill="url(#cobalt-fork-recess)"/>
+      </g>
+      <g id="lower-right-coral-fork">
+        <use xlink:href="#coral-fork-form" fill="url(#coral-fork-color)"/>
+        <use xlink:href="#coral-fork-form" fill="url(#coral-fork-east-glow)"/>
+        <use xlink:href="#coral-fork-form" fill="url(#coral-fork-south-glow)"/>
+        <use xlink:href="#coral-fork-form" fill="url(#coral-fork-recess)"/>
+      </g>
+      <g id="bottom-rose-lobe">
+        <use xlink:href="#rose-drop-form" fill="url(#rose-drop-color)"/>
+        <use xlink:href="#rose-drop-form" fill="url(#rose-drop-fold)"/>
+      </g>
+      <g id="bottom-plum-lobe">
+        <use xlink:href="#plum-drop-form" fill="url(#plum-drop-color)"/>
+        <use xlink:href="#plum-drop-form" fill="url(#plum-drop-fold)"/>
+      </g>
+      <g id="blue-ribbon-from-left">
+        <use xlink:href="#blue-crossing-form" fill="url(#blue-crossing-color)"/>
+        <use xlink:href="#blue-crossing-form" fill="url(#blue-crossing-face-light)"/>
+        <use xlink:href="#blue-crossing-form" fill="url(#blue-crossing-aqua-sheen)"/>
+        <use xlink:href="#blue-crossing-form" fill="url(#blue-crossing-lilac-sheen)"/>
+        <use xlink:href="#blue-crossing-form" fill="url(#blue-crossing-underpass)"/>
+      </g>
+      <g id="orchid-ribbon-from-lower-left">
+        <use xlink:href="#rising-orchid-crossing-form" fill="url(#orchid-crossing-color)"/>
+        <use xlink:href="#rising-orchid-crossing-form" fill="url(#orchid-crossing-cool-sheen)"/>
+        <use xlink:href="#rising-orchid-crossing-form" fill="url(#orchid-crossing-rose-sheen)"/>
+        <use xlink:href="#rising-orchid-crossing-form" fill="url(#orchid-crossing-underpass)"/>
+      </g>
+      <g id="fuchsia-ribbon-to-right">
+        <use xlink:href="#right-fuchsia-crossing-form" fill="url(#fuchsia-crossing-color)"/>
+        <use xlink:href="#right-fuchsia-crossing-form" fill="url(#fuchsia-crossing-rose-sheen)"/>
+        <use xlink:href="#right-fuchsia-crossing-form" fill="url(#fuchsia-uplift-color)"/>
+        <use xlink:href="#right-fuchsia-crossing-form" fill="url(#fuchsia-east-tip-light)"/>
+        <use xlink:href="#right-fuchsia-crossing-form" fill="url(#fuchsia-crossing-underpass)"/>
+      </g>
+      <g id="aqua-ribbon-to-top">
+        <use xlink:href="#rising-aqua-crossing-form" fill="url(#aqua-crossing-color)"/>
+        <use xlink:href="#rising-aqua-crossing-form" fill="url(#crest-aqua-tip-light)"/>
+        <use xlink:href="#rising-aqua-crossing-form" fill="url(#crest-cobalt-color)"/>
+        <use xlink:href="#rising-aqua-crossing-form" fill="url(#crest-cobalt-tip-light)"/>
+        <use xlink:href="#rising-aqua-crossing-form" fill="url(#crest-turn-shadow)"/>
+        <use xlink:href="#rising-aqua-crossing-form" fill="url(#aqua-crossing-sheen)"/>
+        <use xlink:href="#rising-aqua-crossing-form" fill="url(#aqua-crossing-face-light)"/>
+        <use xlink:href="#rising-aqua-crossing-form" fill="url(#aqua-crossing-underpass)"/>
+      </g>
+      <use id="subtle-rim-light" xlink:href="#emblem-contour" fill="none" stroke="url(#porcelain-rim)" stroke-width="8" stroke-linejoin="round"/>
+    </g>
+  </g>
+</svg>

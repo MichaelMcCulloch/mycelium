@@ -1,0 +1,43 @@
+[package]
+name = "mycelium-ui"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+license = "AGPL-3.0-or-later"
+description = "Unified SovereignUiRuntime, LiveMesh PQ-UDP/DHT transport, and UI API for Mycelium"
+
+[dependencies]
+axum.workspace = true
+bao-tree.workspace = true
+base64.workspace = true
+blake3.workspace = true
+bytes.workspace = true
+ciborium.workspace = true
+flate2.workspace = true
+hex.workspace = true
+http.workspace = true
+mycelium-bgp.workspace = true
+mycelium-caps.workspace = true
+mycelium-crypto.workspace = true
+mycelium-data.workspace = true
+mycelium-dht.workspace = true
+mycelium-keystore.workspace = true
+mycelium-nat.workspace = true
+mycelium-netstack.workspace = true
+mycelium-trust.workspace = true
+mycelium-vault.workspace = true
+mycelium-wasm.workspace = true
+mycelium-wire.workspace = true
+rand.workspace = true
+rand_core.workspace = true
+serde.workspace = true
+serde_bytes.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+socket2.workspace = true
+subtle.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+tokio-stream.workspace = true
+zeroize.workspace = true

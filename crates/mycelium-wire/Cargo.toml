@@ -1,0 +1,24 @@
+[package]
+name = "mycelium-wire"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+license = "AGPL-3.0-or-later"
+description = "Wire packet framing, Noise/PQ handshake envelopes, and CBOR codecs for Mycelium"
+
+[dependencies]
+aes.workspace = true
+aes-gcm.workspace = true
+blake3.workspace = true
+bytes.workspace = true
+cipher.workspace = true
+hkdf.workspace = true
+mycelium-crypto.workspace = true
+rand.workspace = true
+rand_core.workspace = true
+sha2.workspace = true
+subtle.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+zeroize.workspace = true

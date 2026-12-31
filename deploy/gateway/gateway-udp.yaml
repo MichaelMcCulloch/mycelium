@@ -1,0 +1,29 @@
+apiVersion: gateway.networking.k8s.io/v1
+kind: Gateway
+metadata:
+  name: gateway-udp
+spec:
+  gatewayClassName: cilium
+  addresses:
+    # Replace 192.0.2.5 (RFC 5737 documentation VIP) with your cluster's dedicated UDP Gateway IP.
+    - type: IPAddress
+      value: 192.0.2.5
+  allowedListeners:
+    namespaces:
+      from: Selector
+      selector:
+        matchLabels:
+          shared-gateway-access: "true"
+  listeners:
+    - name: mycelium-udp
+      protocol: UDP
+      port: 42819
+      allowedRoutes:
+        kinds:
+          - group: gateway.networking.k8s.io
+            kind: UDPRoute
+        namespaces:
+          from: Selector
+          selector:
+            matchLabels:
+              shared-gateway-access: "true"

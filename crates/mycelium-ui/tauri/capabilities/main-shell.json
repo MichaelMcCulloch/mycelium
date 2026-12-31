@@ -1,0 +1,28 @@
+{
+  "$schema": "https://schema.tauri.app/config/2/capability",
+  "identifier": "main-shell",
+  "description": "Single capability binding for the main-shell window. Grants strictly scoped social, Room, feed, search, telemetry, and sandboxed Wasm applet view-model IPC permissions with zero vault-admin privileges.",
+  "windows": [
+    "main-shell"
+  ],
+  "permissions": [
+    "core:event:allow-listen",
+    "core:window:allow-set-title",
+    "mycelium:allow-room-read",
+    "mycelium:allow-room-theme-write",
+    "mycelium:allow-feed-list",
+    "mycelium:allow-feed-publish",
+    "mycelium:allow-search-trigrams",
+    "mycelium:allow-applet-viewmodel-render",
+    "mycelium:allow-cohort-inspect",
+    "mycelium:allow-symbiosis-telemetry",
+    "mycelium:allow-mycblob-range-read",
+    "mycelium:allow-pair-mesh",
+    "mycelium:allow-media-upload",
+    "mycelium:allow-feed-react",
+    "mycelium:allow-gathering-story-write",
+    "mycelium:allow-chat-write",
+    "mycelium:allow-gathering-write",
+    "mycelium:allow-exodus-import"
+  ]
+}

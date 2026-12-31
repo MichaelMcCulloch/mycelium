@@ -1,0 +1,21 @@
+apiVersion: gateway.networking.k8s.io/v1
+kind: UDPRoute
+metadata:
+  name: mycelium-relay
+  labels:
+    app.kubernetes.io/name: mycelium
+    app.kubernetes.io/component: relay
+spec:
+  parentRefs:
+    - group: gateway.networking.k8s.io
+      kind: Gateway
+      name: gateway-udp
+      namespace: gateway
+      sectionName: mycelium-udp
+  rules:
+    - backendRefs:
+        - group: ""
+          kind: Service
+          name: mycelium-relay
+          port: 42819
+          weight: 1

@@ -1,0 +1,24 @@
+{
+  "$schema": "https://schema.tauri.app/config/2/capability",
+  "identifier": "main-shell",
+  "description": "Single capability binding for the desktop main-shell window. Grants strictly scoped social, feed, chat, event, pairing, and media permissions with zero vault-admin privileges.",
+  "windows": [
+    "main-shell"
+  ],
+  "permissions": [
+    "core:event:allow-listen",
+    "core:window:allow-set-title",
+    "mycelium:allow-room-read",
+    "mycelium:allow-feed-list",
+    "mycelium:allow-feed-publish",
+    "mycelium:allow-search-trigrams",
+    "mycelium:allow-applet-viewmodel-render",
+    "mycelium:allow-cohort-inspect",
+    "mycelium:allow-mycblob-range-read",
+    "mycelium:allow-pair-mesh",
+    "mycelium:allow-media-upload",
+    "mycelium:allow-feed-react",
+    "mycelium:allow-chat-write",
+    "mycelium:allow-gathering-write"
+  ]
+}

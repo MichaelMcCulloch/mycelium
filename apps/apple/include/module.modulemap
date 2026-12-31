@@ -1,0 +1,4 @@
+module CMyceliumAppleFFI {
+    header "mycelium_apple_ffi.h"
+    export *
+}

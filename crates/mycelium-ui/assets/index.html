@@ -1,0 +1,1551 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+  <meta name="color-scheme" content="light dark">
+  <title>Mycelium</title>
+  <link rel="icon" type="image/svg+xml" href="icon.svg">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-feed-stage">Skip to content</a>
+  <div id="live-announcer" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+  <div id="toast-banner" class="toast-banner" role="status" hidden></div>
+
+  <section id="onboarding-screen" class="onboarding-screen" aria-labelledby="onboarding-title" hidden>
+    <div class="onboarding-card">
+      <div class="onboarding-brand">
+        <span class="brand-mark" aria-hidden="true">
+          <img src="icon.svg" width="28" height="28" alt="" decoding="async">
+        </span>
+        <span class="brand-name">Mycelium</span>
+      </div>
+
+      <div class="onboarding-mode-switch" role="tablist" aria-label="Account setup">
+        <button type="button" id="onboarding-tab-create" class="onboarding-mode-btn is-active" role="tab" aria-selected="true" aria-controls="onboarding-create-panel" data-mode="create">Create Account</button>
+        <button type="button" id="onboarding-tab-signin" class="onboarding-mode-btn" role="tab" aria-selected="false" aria-controls="onboarding-signin-panel" data-mode="signin">Sign In</button>
+      </div>
+
+      <div id="onboarding-create-panel" role="tabpanel" aria-labelledby="onboarding-tab-create">
+        <h1 id="onboarding-title" class="onboarding-title">Welcome to Mycelium</h1>
+        <p class="onboarding-subtitle">A calm place for your real friends, shared moments, and dinner plans.</p>
+        <form id="onboarding-create-form" class="dialog-form" novalidate>
+          <div class="onboarding-avatar-field">
+            <label for="onboarding-avatar-input" id="onboarding-avatar-picker" class="onboarding-avatar-picker avatar-tone-blue" title="Add profile photo (optional)">
+              <span id="onboarding-avatar-initial" class="onboarding-avatar-initial">A</span>
+              <img id="onboarding-avatar-preview" class="avatar-img" alt="Selected profile photo" hidden>
+              <span class="onboarding-avatar-badge" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+              </span>
+            </label>
+            <input id="onboarding-avatar-input" class="visually-hidden" type="file" accept="image/*">
+            <div class="onboarding-avatar-copy">
+              <label for="onboarding-avatar-input" class="text-link-btn onboarding-avatar-choose">Add photo (optional)</label>
+              <button type="button" id="onboarding-avatar-clear-btn" class="text-btn-muted" hidden>Remove</button>
+            </div>
+          </div>
+          <div class="field-group">
+            <label for="onboarding-create-name" class="field-label">Your Name</label>
+            <input id="onboarding-create-name" type="text" required maxlength="60" placeholder="Alex Rivera" autofocus>
+          </div>
+          <div class="field-group">
+            <label for="onboarding-create-handle" class="field-label">Handle (optional)</label>
+            <input id="onboarding-create-handle" type="text" maxlength="48" placeholder="@alex">
+          </div>
+          <div class="field-group">
+            <label for="onboarding-create-bio" class="field-label">Short Bio (optional)</label>
+            <textarea id="onboarding-create-bio" rows="2" maxlength="200" placeholder="Coffee, ceramics, weekend hikes"></textarea>
+          </div>
+          <div class="onboarding-review-card" role="region" aria-label="Community Review">
+            <div class="onboarding-review-header">
+              <div class="onboarding-review-title">Community Review</div>
+            </div>
+            <p class="onboarding-review-copy"><strong>How it works:</strong> Reported disputes are reviewed independently by a randomly selected panel of peers with all names and handles removed, and outcomes require consensus.</p>
+            <p class="onboarding-review-copy"><strong>What may be presented:</strong> Anonymized message or post transcripts and surrounding context from user reports, which can include offensive, harassing, or mature text (illegal abuse media is never sent to reviewers).</p>
+            <p class="onboarding-review-copy"><strong>What is expected:</strong> Impartial, confidential, good-faith judgment based strictly on the facts presented. You can turn this off anytime in Settings.</p>
+            <label class="settings-toggle-row settings-toggle-item" for="onboarding-review-opt-in">
+              <span class="sheet-option-title">Help review community reports</span>
+              <input id="onboarding-review-opt-in" type="checkbox" checked>
+            </label>
+          </div>
+          <div id="onboarding-create-status" class="dialog-status is-error" role="status" hidden></div>
+          <button type="submit" id="onboarding-create-submit" class="btn-primary-pill btn-full">Create Account</button>
+        </form>
+      </div>
+
+      <div id="onboarding-signin-panel" role="tabpanel" aria-labelledby="onboarding-tab-signin" hidden>
+        <h1 class="onboarding-title">Sign In to Mycelium</h1>
+        <p class="onboarding-subtitle">Enter your Recovery Key to sign in on this device and bring back your account.</p>
+        <form id="onboarding-signin-form" class="dialog-form" novalidate>
+          <div class="field-group">
+            <label for="onboarding-recovery-code" class="field-label">Recovery Key</label>
+            <div class="connect-input-row">
+              <input id="onboarding-recovery-code" class="recovery-input-mono" type="text" required autocomplete="off" spellcheck="false" placeholder="MYC-...">
+              <button type="button" id="recover-paste-btn" class="btn-outline-sm">Paste</button>
+            </div>
+          </div>
+          <div class="field-group">
+            <label for="onboarding-device-label" class="field-label">Device Name (optional)</label>
+            <input id="onboarding-device-label" type="text" maxlength="48" placeholder="Desktop">
+          </div>
+          <details id="onboarding-relay-details" class="onboarding-relay-details">
+            <summary class="onboarding-relay-summary">Advanced connection</summary>
+            <div class="field-group">
+              <label for="onboarding-custom-relay" class="field-label visually-hidden">Relay address</label>
+              <input id="onboarding-custom-relay" type="text" autocomplete="off" spellcheck="false" placeholder="relay.example.com#code">
+              <span class="field-hint">Leave blank to use the standard connection.</span>
+            </div>
+          </details>
+          <div id="onboarding-signin-status" class="dialog-status is-error" role="status" hidden></div>
+          <button type="submit" id="onboarding-signin-submit" class="btn-primary-pill btn-full">Sign In</button>
+        </form>
+        <div class="dialog-divider"><span>Or</span></div>
+        <button type="button" id="onboarding-import-backup-btn" class="btn-outline-sm btn-full">Or Import Backup File</button>
+      </div>
+    </div>
+  </section>
+
+  <div id="app-shell" class="app-shell">
+    <!-- 1. Left Navigation Rail -->
+    <aside class="nav-rail" aria-label="Primary Navigation">
+      <div class="nav-rail-top">
+        <a href="#panel-feed" class="brand-link" id="brand-home-link" aria-label="Mycelium Home">
+          <span class="brand-mark" aria-hidden="true">
+            <img src="icon.svg" width="28" height="28" alt="" decoding="async">
+          </span>
+          <span class="brand-name">Mycelium</span>
+        </a>
+        <nav id="nav-menu-tablist" class="nav-menu workspace-tablist" role="tablist" aria-orientation="vertical" aria-label="Main sections"></nav>
+        <button type="button" id="nav-compose-btn" class="btn-compose-pill">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          <span>New Post</span>
+        </button>
+      </div>
+
+      <div class="account-dock">
+        <button type="button" id="account-profile-btn" class="account-summary account-summary-btn" aria-label="View your profile">
+          <div class="avatar avatar-sm avatar-tone-blue" id="account-avatar-wrap">
+            <span id="account-avatar-initial">Y</span>
+            <span id="account-online-dot" class="online-dot" hidden title="Friends online"></span>
+          </div>
+          <div class="account-meta">
+            <span id="account-display-name" class="account-name">You</span>
+            <span id="account-handle" class="account-handle">@you</span>
+          </div>
+        </button>
+        <div class="account-dock-actions">
+          <button type="button" id="open-settings-btn" class="icon-btn" aria-label="Settings" title="Settings" command="show-modal" commandfor="settings-dialog">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.84 1 1.51 1H21a2 2 0 1 1 0 4h-.09c-.67 0-1.25.4-1.51 1Z"/></svg>
+          </button>
+          <button type="button" id="theme-toggle-btn" class="icon-btn" aria-label="Appearance" aria-pressed="false" title="Switch System / Light / Dark appearance">
+            <svg id="theme-icon-moon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+            <svg id="theme-icon-sun" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- 2. Center Column -->
+    <main id="main-feed-stage" class="center-column">
+      <!-- View 1: Home -->
+      <section id="panel-feed" class="workspace-tabpanel" role="tabpanel" aria-labelledby="tab-feed" data-tab-panel="feed">
+        <header class="sticky-header">
+          <div class="sticky-title-row">
+            <h1 class="page-title">Home</h1>
+            <div class="sticky-title-actions mobile-only">
+              <button type="button" id="mobile-search-btn" class="icon-btn" aria-label="Search" aria-expanded="false" aria-controls="mobile-search-row" title="Search">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+              </button>
+              <button type="button" id="mobile-add-friend-btn" class="btn-outline-sm" command="show-modal" commandfor="pair-qr-dialog">Add Friends</button>
+            </div>
+          </div>
+          <div id="mobile-search-row" class="mobile-search-row mobile-only" hidden>
+            <form id="mobile-search-form" class="search-pill-form" role="search">
+              <svg class="search-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+              <label for="mobile-search-input" class="visually-hidden">Search</label>
+              <input id="mobile-search-input" type="search" placeholder="Search...">
+            </form>
+          </div>
+          <div id="feed-ring-tabs" class="ring-tabs" role="tablist" aria-label="Feed timeline filters"></div>
+        </header>
+
+        <form id="feed-composer-form" class="feed-composer" novalidate>
+          <div class="composer-row">
+            <button type="button" class="avatar avatar-md avatar-tone-blue avatar-click-btn" id="composer-avatar-wrap" aria-label="View your profile">
+              <span id="composer-avatar-initial">Y</span>
+            </button>
+            <div class="composer-main">
+              <label for="composer-textarea" class="visually-hidden">Write a post</label>
+              <textarea id="composer-textarea" name="body" required minlength="1" maxlength="2000" placeholder="Share a moment with your circle…" rows="2"></textarea>
+              <div id="composer-attachment-row" class="attachment-preview-row" hidden>
+                <span id="media-scrub-pill" class="media-ready-pill" hidden></span>
+                <button type="button" id="media-clear-btn" class="text-btn-muted" hidden>Remove</button>
+              </div>
+              <div id="composer-error" class="inline-error" hidden>Write something before posting.</div>
+              <div class="composer-toolbar">
+                <div class="composer-tools-left">
+                  <label for="feed-media-input" class="tool-icon-btn" title="Add photo or video">
+                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="m21 15-4.5-4.5L7 20"/></svg>
+                    <span class="visually-hidden">Add photo or video</span>
+                  </label>
+                  <input id="feed-media-input" class="visually-hidden" type="file" accept="image/*,video/*">
+                  <label for="composer-audience" class="visually-hidden">Who can see this post</label>
+                  <select id="composer-audience" name="audience" class="audience-pill-select"></select>
+                  <label id="composer-local-pseudo-wrap" class="composer-local-pseudo-label" hidden>
+                    <input id="composer-local-pseudo-cb" type="checkbox" checked>
+                    <span>Post pseudonymously</span>
+                  </label>
+                </div>
+                <div class="composer-tools-right">
+                  <span id="composer-char-count" class="char-count">0 / 2000</span>
+                  <button type="submit" class="btn-primary-pill">Post</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </form>
+
+        <div id="feed-list" class="feed-list" aria-live="polite"></div>
+      </section>
+
+      <!-- View 2: Messages -->
+      <section class="workspace-tabpanel chat-panel" role="tabpanel" aria-labelledby="tab-chat" data-tab-panel="chat" hidden="until-found">
+        <header class="sticky-header">
+          <div id="chat-inbox-header" class="sticky-title-row">
+            <h1 class="page-title">Messages</h1>
+            <button type="button" id="chat-new-message-btn" class="btn-primary-pill btn-sm">+ New Message</button>
+          </div>
+          <div id="chat-filter-tabs" class="ring-tabs" role="tablist" aria-label="Message filters"></div>
+          <div id="chat-thread-header" class="chat-thread-header" hidden>
+            <button type="button" id="chat-back-btn" class="btn-ghost-pill btn-sm">← All Messages</button>
+            <div class="chat-thread-title-wrap">
+              <span id="chat-thread-avatar-slot" class="chat-thread-avatar-slot" hidden></span>
+              <button type="button" id="chat-thread-title" class="chat-thread-title chat-thread-title-btn">Conversation</button>
+              <span id="chat-thread-online-indicator" class="chat-thread-online-indicator" hidden>
+                <span class="chat-thread-online-dot" aria-hidden="true"></span>
+                <span>Online</span>
+              </span>
+            </div>
+            <button type="button" id="chat-group-members-toggle" class="chat-group-stack-btn" aria-expanded="false" aria-controls="chat-group-members-panel" hidden></button>
+            <div class="chat-thread-header-actions">
+              <button type="button" id="chat-event-focus-btn" class="btn-outline-sm chat-event-pill-btn" hidden>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 2v4M8 2v4M3 10h18"/><rect x="3" y="4" width="18" height="17" rx="2"/></svg>
+                <span>Event</span>
+              </button>
+              <button type="button" id="chat-thread-more-btn" class="icon-btn" aria-label="Conversation options" aria-haspopup="menu" aria-expanded="false" hidden>⋯</button>
+            </div>
+          </div>
+          <div id="chat-restriction-notice" class="chat-restriction-notice" role="note" hidden>Safety notice: This account has limited network reach following a community review.</div>
+          <div id="chat-group-members-panel" class="chat-group-members-panel" hidden></div>
+        </header>
+
+        <div id="chat-inbox-list" class="chat-inbox-list" aria-live="polite"></div>
+        <div id="chat-messages-list" class="chat-stream" aria-live="polite" hidden></div>
+
+        <form id="chat-composer-form" class="chat-composer-bar" novalidate hidden>
+          <div id="chat-reply-banner" class="chat-reply-banner" hidden>
+            <span id="chat-reply-text">Replying to message</span>
+            <button type="button" id="chat-reply-cancel-btn" class="text-btn-muted">Cancel</button>
+          </div>
+          <div id="chat-edit-banner" class="chat-reply-banner chat-edit-banner" hidden>
+            <span id="chat-edit-text">Editing message</span>
+            <button type="button" id="chat-edit-cancel-btn" class="text-btn-muted" aria-label="Cancel editing">✕</button>
+          </div>
+          <div id="chat-attachment-preview" class="chat-attachment-preview" hidden></div>
+          <div class="chat-input-row">
+            <input id="chat-media-input" type="file" hidden>
+            <button type="button" id="chat-attach-btn" class="chat-attach-btn" aria-label="Attach photo, video, or file" title="Attach photo, video, or file">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+            </button>
+            <label for="chat-input" class="visually-hidden">Write a message</label>
+            <textarea id="chat-input" required minlength="1" maxlength="1500" rows="1" placeholder="Write a message..."></textarea>
+            <button type="submit" class="btn-send-circle" aria-label="Send message">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- View 3: Friends -->
+      <section class="workspace-tabpanel" role="tabpanel" aria-labelledby="tab-friends" data-tab-panel="friends" hidden="until-found">
+        <header class="sticky-header">
+          <div class="sticky-title-row">
+            <h1 id="friends-page-title" class="page-title">Friends</h1>
+            <div id="friends-header-actions" class="sticky-title-actions">
+              <button type="button" id="open-introduce-btn" class="btn-outline-sm">Introduce</button>
+              <button type="button" id="friends-add-btn" class="btn-primary-pill btn-sm" command="show-modal" commandfor="pair-qr-dialog">+ Add Friend</button>
+            </div>
+            <div id="groups-header-actions" class="sticky-title-actions" hidden>
+              <button type="button" id="open-create-group-btn" class="btn-primary-pill btn-sm">+ Create Group</button>
+            </div>
+          </div>
+          <div id="friends-sub-tabs" class="ring-tabs" role="tablist" aria-label="Friends and groups"></div>
+          <div id="friends-filter-bar" class="friends-filter-bar">
+            <label for="friends-filter-input" class="visually-hidden">Filter friends</label>
+            <input id="friends-filter-input" type="search" class="friends-filter-input" placeholder="Filter friends...">
+          </div>
+        </header>
+        <section id="friends-pending-requests-section" class="friends-introductions-section" aria-label="Friend requests" hidden></section>
+        <section id="friends-introductions-section" class="friends-introductions-section" aria-label="Introductions" hidden></section>
+        <div id="friends-directory-list" class="friends-directory-list" aria-live="polite"></div>
+        <div id="groups-panel" class="groups-panel" hidden>
+          <div id="groups-list-view" class="groups-list-view" aria-live="polite"></div>
+          <div id="group-detail-view" class="group-detail-view" hidden></div>
+        </div>
+      </section>
+
+      <!-- View 4: Events -->
+      <section class="workspace-tabpanel" role="tabpanel" aria-labelledby="tab-gatherings" data-tab-panel="gatherings" hidden="until-found">
+        <header class="sticky-header">
+          <div class="sticky-title-row">
+            <div class="events-title-left">
+              <button type="button" id="events-back-btn" class="btn-ghost-pill btn-sm" hidden>← Back</button>
+              <h1 class="page-title">Events</h1>
+            </div>
+            <button type="button" id="toggle-create-event-btn" class="btn-primary-pill btn-sm" aria-expanded="false">+ Create Event</button>
+          </div>
+          <div id="events-scope-tabs" class="ring-tabs" role="tablist" aria-label="Event filters"></div>
+        </header>
+
+        <form id="gathering-create-form" class="event-create-card" hidden novalidate>
+          <h2 class="card-heading">Create Event</h2>
+          <div class="form-grid-2">
+            <div class="field-group">
+              <label for="gathering-title-input" class="field-label">Event Name</label>
+              <input id="gathering-title-input" type="text" required minlength="2" maxlength="100" placeholder="Friday Ramen &amp; Records">
+            </div>
+            <div class="field-group">
+              <label for="gathering-starts-input" class="field-label">Date &amp; Time</label>
+              <input id="gathering-starts-input" type="datetime-local" required>
+            </div>
+            <div class="field-group">
+              <label for="gathering-venue-input" class="field-label">Address</label>
+              <input id="gathering-venue-input" type="text" required minlength="3" maxlength="160" placeholder="412 Cedar Loft, Apt 3B">
+              <span class="field-help">Only visible to guests who RSVP Going</span>
+            </div>
+            <details id="gathering-deadline-details" class="event-deadline-details">
+              <summary class="event-deadline-summary field-label">RSVP Deadline</summary>
+              <fieldset class="event-deadline-controls">
+                <legend class="visually-hidden">RSVP Deadline</legend>
+                <label for="gathering-deadline-mode" class="visually-hidden">RSVP deadline mode</label>
+                <select id="gathering-deadline-mode" name="rsvpDeadlineMode">
+                  <option value="relative" selected>Before event starts</option>
+                  <option value="absolute">Specific date &amp; time</option>
+                  <option value="none">No deadline</option>
+                </select>
+                <div id="gathering-deadline-relative-wrap" class="event-deadline-relative-row">
+                  <label for="gathering-deadline-rel-value" class="visually-hidden">Time before start</label>
+                  <input id="gathering-deadline-rel-value" name="rsvpDeadlineRelValue" type="number" min="1" max="8760" value="24" inputmode="numeric">
+                  <label for="gathering-deadline-rel-unit" class="visually-hidden">Time unit</label>
+                  <select id="gathering-deadline-rel-unit" name="rsvpDeadlineRelUnit">
+                    <option value="minutes">minutes before</option>
+                    <option value="hours" selected>hours before</option>
+                    <option value="days">days before</option>
+                  </select>
+                </div>
+                <div id="gathering-deadline-absolute-wrap" hidden>
+                  <label for="gathering-deadline-absolute-input" class="visually-hidden">Deadline date &amp; time</label>
+                  <input id="gathering-deadline-absolute-input" name="rsvpDeadlineAbsolute" type="datetime-local">
+                </div>
+              </fieldset>
+            </details>
+          </div>
+          <div class="form-grid-2 gathering-scope-grid">
+            <div class="field-group">
+              <label for="gathering-group-select" class="field-label">Group (optional)</label>
+              <select id="gathering-group-select" name="parentGroupId">
+                <option value="">None (personal event)</option>
+              </select>
+            </div>
+            <label id="gathering-local-wrap" class="settings-toggle-row gathering-local-row" for="gathering-local-checkbox" hidden>
+              <span>
+                <span class="sheet-option-title">Local event</span>
+                <span class="sheet-option-sub">Share on the nearby Local board</span>
+              </span>
+              <input id="gathering-local-checkbox" name="isLocal" type="checkbox">
+            </label>
+          </div>
+          <label class="settings-toggle-row gathering-checkin-row" for="gathering-checkin-checkbox">
+            <span>
+              <span class="sheet-option-title">Enable venue QR check-in</span>
+              <span class="sheet-option-sub">Let invited guests scan a QR code at the door</span>
+            </span>
+            <input id="gathering-checkin-checkbox" name="checkinEnabled" type="checkbox">
+          </label>
+          <fieldset id="gathering-invitees-fieldset" class="event-invitees-picker">
+            <legend class="field-label">Invite Friends</legend>
+            <span class="field-help">Select friends to invite (none selected by default). You can also invite guests later.</span>
+            <div id="gathering-invitees-list" class="event-invitees-list"></div>
+          </fieldset>
+          <div class="field-group">
+            <label for="gathering-desc-input" class="field-label">Description</label>
+            <textarea id="gathering-desc-input" maxlength="600" rows="2" placeholder="Share what to expect, dress code, or buzzer info..."></textarea>
+          </div>
+          <div id="gathering-form-error" class="inline-error" hidden>Please fill in the event name, date &amp; time, and address.</div>
+          <div class="form-actions-end">
+            <button type="button" id="cancel-create-event-btn" class="btn-ghost-pill">Cancel</button>
+            <button type="submit" class="btn-primary-pill">Create Event</button>
+          </div>
+        </form>
+
+        <div id="gatherings-list" class="events-list" aria-live="polite"></div>
+      </section>
+
+      <!-- View 5: Profile -->
+      <section class="workspace-tabpanel" role="tabpanel" aria-labelledby="tab-rooms" data-tab-panel="rooms" hidden="until-found">
+        <header class="sticky-header">
+          <div class="sticky-title-row profile-sticky-row">
+            <button type="button" id="profile-back-btn" class="btn-ghost-pill btn-sm" hidden>← Back to Friends</button>
+            <h1 id="profile-page-title" class="page-title">Profile</h1>
+          </div>
+        </header>
+
+        <div class="profile-header-card">
+          <div id="profile-cover-banner" class="profile-cover tone-sky"></div>
+          <div class="profile-header-body">
+            <div class="profile-avatar-row">
+              <div id="profile-avatar-circle" class="profile-avatar-lg avatar-tone-blue">
+                <span>Y</span>
+              </div>
+              <div class="profile-header-actions">
+                <button type="button" id="profile-qr-btn" class="icon-btn profile-qr-btn" aria-label="My QR code" title="My QR code" hidden>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v3M14 20h3M20 20h.01"/></svg>
+                </button>
+                <button type="button" id="profile-share-invite-btn" class="btn-primary-pill btn-sm" hidden>Share Invite</button>
+                <button type="button" id="profile-edit-btn" class="btn-outline-sm" hidden>Edit Profile</button>
+                <button type="button" id="profile-message-peer-btn" class="btn-primary-pill btn-sm" hidden>Message</button>
+                <button type="button" id="studio-revoke-peer-btn" class="btn-following-pill">Following</button>
+                <button type="button" id="profile-more-btn" class="icon-btn profile-more-btn" aria-label="More profile options" aria-haspopup="menu" aria-expanded="false" hidden>⋯</button>
+              </div>
+            </div>
+            <div class="profile-identity">
+              <div class="profile-name-row">
+                <h2 id="profile-display-name" class="profile-name">Your Profile</h2>
+              </div>
+              <p id="profile-handle-text" class="profile-handle">@you</p>
+              <p id="profile-introduced-by" class="profile-introduced-by" hidden></p>
+              <div id="profile-mutual-friends" class="profile-mutual-friends" hidden></div>
+              <p id="profile-bio-text" class="profile-bio">No bio</p>
+            </div>
+          </div>
+        </div>
+
+        <form id="studio-guestbook-form" class="profile-wall-form" novalidate>
+          <label for="studio-guestbook-input" class="field-label">Profile Wall</label>
+          <div id="wall-media-preview-row" class="attachment-preview-row" hidden>
+            <span id="wall-media-pill" class="media-ready-pill">Photo attached</span>
+            <button type="button" id="wall-media-clear-btn" class="text-btn-muted">Remove</button>
+          </div>
+          <div class="wall-input-row">
+            <label for="wall-media-input" class="tool-icon-btn" title="Attach wall photo">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="m21 15-4.5-4.5L7 20"/></svg>
+              <span class="visually-hidden">Attach wall photo</span>
+            </label>
+            <input id="wall-media-input" class="visually-hidden" type="file" accept="image/*,video/*">
+            <textarea id="studio-guestbook-input" maxlength="280" rows="2" placeholder="Leave a note on their wall..."></textarea>
+            <button type="submit" class="btn-primary-pill btn-sm">Post</button>
+          </div>
+        </form>
+
+        <div id="profile-wall-notes-section" class="profile-posts-section"></div>
+        <div id="profile-posts-section" class="profile-posts-section"></div>
+      </section>
+
+      <!-- View 6: Universal Search -->
+      <section class="workspace-tabpanel" role="region" aria-label="Search" data-tab-panel="search" hidden>
+        <header class="sticky-header">
+          <div class="sticky-title-row">
+            <div class="events-title-left">
+              <button type="button" id="search-back-btn" class="btn-ghost-pill btn-sm">← Back</button>
+              <h1 class="page-title">Search</h1>
+            </div>
+          </div>
+          <div class="mobile-search-row">
+            <form id="search-panel-form" class="search-pill-form" role="search">
+              <svg class="search-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+              <label for="search-panel-input" class="visually-hidden">Search</label>
+              <input id="search-panel-input" type="search" placeholder="Search friends, messages, events, or posts...">
+            </form>
+          </div>
+        </header>
+        <div id="search-results-list" class="feed-list" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <!-- 3. Right Discovery Sidebar -->
+    <aside class="discovery-rail" aria-label="Discovery and Friends">
+      <form id="trigram-search-form" class="search-pill-form" role="search">
+        <svg class="search-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <label for="trigram-search-input" class="visually-hidden">Search</label>
+        <input id="trigram-search-input" type="search" placeholder="Search...">
+      </form>
+
+      <section class="sidebar-card" aria-labelledby="add-friend-card-title">
+        <h2 id="add-friend-card-title" class="sidebar-card-title">Add a friend</h2>
+        <p class="sidebar-card-text">Connect directly by scanning a QR code or sharing an invite link.</p>
+        <button type="button" id="open-pair-qr-btn" class="btn-primary-pill btn-full" command="show-modal" commandfor="pair-qr-dialog">Share QR / Invite Link</button>
+        <p id="live-friends-online" class="online-status-line" hidden></p>
+      </section>
+
+      <section class="sidebar-card" aria-labelledby="whos-here-title">
+        <h2 id="whos-here-title" class="sidebar-card-title">Who's Here</h2>
+        <div id="whos-here-list" class="people-list"></div>
+      </section>
+
+      <section class="sidebar-card" aria-labelledby="upcoming-events-title">
+        <div class="sidebar-card-header">
+          <h2 id="upcoming-events-title" class="sidebar-card-title">Upcoming Events</h2>
+          <button type="button" id="sidebar-view-events-btn" class="text-link-btn">View Events</button>
+        </div>
+        <div id="sidebar-events-list" class="sidebar-events-list"></div>
+      </section>
+    </aside>
+  </div>
+
+  <!-- Dialogs -->
+  <dialog id="pair-qr-dialog" class="social-dialog" closedby="any" aria-labelledby="pair-qr-dialog-title">
+    <div class="dialog-top-bar">
+      <h1 id="pair-qr-dialog-title" class="dialog-title">Add Friends &amp; Nearby</h1>
+      <button type="button" class="icon-btn" command="close" commandfor="pair-qr-dialog" aria-label="Close">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="onboarding-mode-switch pair-modal-switch" role="tablist" aria-label="Connect or share nearby">
+      <button type="button" id="pair-tab-btn" class="onboarding-mode-btn is-active" role="tab" aria-selected="true" aria-controls="pair-tab-panel" data-pair-tab="pair">Pair</button>
+      <button type="button" id="airshare-tab-btn" class="onboarding-mode-btn" role="tab" aria-selected="false" aria-controls="airshare-tab-panel" data-pair-tab="airshare">AirShare</button>
+    </div>
+    <div id="pair-tab-panel" role="tabpanel" aria-labelledby="pair-tab-btn">
+      <p class="dialog-subtitle">Have your friend scan this QR code, or send them your invite link.</p>
+      <div class="qr-card-box">
+        <div id="pair-qr-svg-wrap" class="pair-qr-svg-wrap"></div>
+        <button type="button" id="share-pair-ticket-btn" class="btn-primary-pill btn-full">Share Invite</button>
+        <div class="qr-link-row">
+          <label for="pair-minted-uri" class="visually-hidden">Your invite link</label>
+          <input id="pair-minted-uri" class="invite-uri-input" type="text" readonly value="">
+          <span class="copy-feedback-wrap">
+            <button type="button" id="copy-pair-ticket-btn" class="btn-outline-sm">Copy Link</button>
+            <span class="copy-status-tip" role="status"></span>
+          </span>
+          <button type="button" id="rotate-pair-ticket-btn" class="btn-outline-sm">Rotate Code</button>
+        </div>
+        <div id="pair-rotate-status" class="dialog-status" role="status" hidden></div>
+      </div>
+      <div class="dialog-divider"><span>Have a friend's invite link?</span></div>
+      <form id="pair-connect-form" class="dialog-form" novalidate>
+        <label for="pair-connect-input" class="visually-hidden">Paste invite link</label>
+        <div class="connect-input-row">
+          <input id="pair-connect-input" type="text" required pattern="^(?:https?:\/\/[A-Za-z0-9._:?=&%\/\-]+#)?(?:myc:\/\/)?pair\/v[0-9]+\/[A-Za-z0-9._:?=&%\/\-]{6,}$" placeholder="Paste invite link..." autofocus>
+          <button type="submit" class="btn-primary-pill btn-sm">Connect</button>
+        </div>
+        <div id="pair-connect-status" class="dialog-status" role="status" hidden></div>
+      </form>
+    </div>
+    <div id="pair-celebration-panel" class="pair-celebration-panel" hidden>
+      <div class="pair-celebration-check" aria-hidden="true">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+      </div>
+      <div id="pair-celebration-avatar" class="pair-celebration-avatar"></div>
+      <h2 id="pair-celebration-title" class="pair-celebration-title">Connected!</h2>
+      <p id="pair-celebration-handle" class="pair-celebration-handle"></p>
+      <div class="pair-celebration-actions">
+        <button type="button" id="pair-celebration-say-hello-btn" class="btn-primary-pill btn-full">Say hello</button>
+        <button type="button" id="pair-celebration-done-btn" class="btn-ghost-pill btn-full">Done</button>
+      </div>
+    </div>
+    <div id="airshare-tab-panel" class="airshare-tab-panel" role="tabpanel" aria-labelledby="airshare-tab-btn" hidden>
+      <section class="airshare-card" aria-labelledby="airshare-receive-heading">
+        <div class="airshare-card-header">
+          <div>
+            <h2 id="airshare-receive-heading" class="airshare-card-title">Receive Nearby</h2>
+          </div>
+          <button type="button" id="airshare-receive-toggle-btn" class="btn-primary-pill btn-sm">Start Receiving</button>
+        </div>
+        <div id="airshare-receive-active" class="airshare-receive-active" hidden>
+          <div class="airshare-receive-hero">
+            <div id="airshare-receive-qr-wrap" class="pair-qr-svg-wrap airshare-qr-svg-wrap" hidden></div>
+            <div class="airshare-sas-col">
+              <div class="airshare-sas-row">
+                <div class="airshare-sas-box">
+                  <span class="airshare-sas-label">Verification code</span>
+                  <strong id="airshare-receive-sas" class="airshare-sas-code">---</strong>
+                </div>
+                <span id="airshare-receive-timer" class="airshare-timer-pill">Listening... 5:00</span>
+              </div>
+              <p class="field-help">Have the sender scan this QR code or match the verification code above.</p>
+            </div>
+          </div>
+          <div class="qr-link-row">
+            <label for="airshare-receive-uri" class="visually-hidden">Nearby receive link</label>
+            <input id="airshare-receive-uri" class="invite-uri-input" type="text" readonly value="">
+            <span class="copy-feedback-wrap">
+              <button type="button" id="airshare-copy-uri-btn" class="btn-outline-sm">Copy Receive Link</button>
+              <span class="copy-status-tip" role="status"></span>
+            </span>
+          </div>
+        </div>
+      </section>
+      <section class="airshare-card" aria-labelledby="airshare-send-heading">
+        <h2 id="airshare-send-heading" class="airshare-card-title">Send Nearby</h2>
+        <div id="airshare-nearby-receivers-wrap" class="airshare-nearby-wrap" hidden>
+          <span class="field-label">Nearby receivers</span>
+          <div id="airshare-nearby-receivers-list" class="airshare-nearby-chips" role="group" aria-label="Nearby receivers"></div>
+        </div>
+        <form id="airshare-send-form" class="dialog-form" novalidate>
+          <div class="field-group">
+            <label for="airshare-send-uri-input" class="field-label">Receiver Link</label>
+            <input id="airshare-send-uri-input" type="text" required placeholder="Paste nearby receive link...">
+          </div>
+          <div class="field-group">
+            <label for="airshare-send-file-input" class="field-label">Choose File(s)</label>
+            <input id="airshare-send-file-input" type="file" multiple required>
+          </div>
+          <div id="airshare-send-status" class="dialog-status" role="status" hidden></div>
+          <div class="form-actions-end">
+            <button type="submit" id="airshare-send-submit-btn" class="btn-primary-pill btn-sm">Send Nearby</button>
+          </div>
+        </form>
+        <div id="airshare-outbound-result" class="airshare-outbound-result" hidden>
+          <span class="airshare-sas-label">Verify matching verification code with receiver:</span>
+          <strong id="airshare-outbound-sas" class="airshare-sas-code">---</strong>
+          <span id="airshare-outbound-meta" class="field-help"></span>
+        </div>
+      </section>
+      <section class="airshare-card" aria-labelledby="airshare-pending-heading">
+        <h2 id="airshare-pending-heading" class="airshare-card-title">Pending Offers</h2>
+        <div id="airshare-pending-list" class="airshare-list"></div>
+      </section>
+      <section id="airshare-transfers-section" class="airshare-card" aria-labelledby="airshare-transfers-heading" hidden>
+        <h2 id="airshare-transfers-heading" class="airshare-card-title">Transfers</h2>
+        <div id="airshare-transfers-list" class="airshare-list"></div>
+      </section>
+      <section id="airshare-completed-section" class="airshare-card" aria-labelledby="airshare-completed-heading" hidden>
+        <h2 id="airshare-completed-heading" class="airshare-card-title">Received Items</h2>
+        <div id="airshare-completed-list" class="airshare-list"></div>
+      </section>
+    </div>
+  </dialog>
+
+  <dialog id="introduce-dialog" class="social-dialog" closedby="any" aria-labelledby="introduce-dialog-title">
+    <div class="dialog-top-bar">
+      <h1 id="introduce-dialog-title" class="dialog-title">Introduce Friends</h1>
+      <button type="button" class="icon-btn" command="close" commandfor="introduce-dialog" aria-label="Close">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <p class="dialog-subtitle">Connect two friends you know so they can add each other directly.</p>
+    <form id="introduce-form" class="dialog-form" novalidate>
+      <div class="field-group">
+        <label for="introduce-friend-a" class="field-label">Friend A</label>
+        <select id="introduce-friend-a" required autofocus></select>
+      </div>
+      <div class="field-group">
+        <label for="introduce-friend-b" class="field-label">Friend B</label>
+        <select id="introduce-friend-b" required></select>
+      </div>
+      <div class="field-group">
+        <label for="introduce-note-input" class="field-label">Note (optional)</label>
+        <input id="introduce-note-input" type="text" maxlength="280" placeholder="Add a short note about how they know each other...">
+      </div>
+      <div id="introduce-status" class="dialog-status is-error" role="status" hidden></div>
+      <div class="form-actions-end">
+        <button type="button" class="btn-ghost-pill" command="close" commandfor="introduce-dialog">Cancel</button>
+        <button type="submit" id="introduce-submit-btn" class="btn-primary-pill">Send Introduction</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="cap-revoke-dialog" class="social-dialog" closedby="any" aria-labelledby="revoke-dialog-title">
+    <h1 id="revoke-dialog-title" class="dialog-title">Unfollow this friend?</h1>
+    <p class="dialog-subtitle">They won't see your future Friends-only posts.</p>
+    <form method="dialog" class="form-actions-end">
+      <button type="submit" value="cancel" class="btn-ghost-pill" autofocus>Keep Following</button>
+      <button type="submit" value="confirm" class="btn-danger-pill">Unfollow</button>
+    </form>
+  </dialog>
+
+  <dialog id="post-thread-dialog" class="social-dialog thread-dialog" closedby="any" aria-labelledby="thread-dialog-title">
+    <div class="dialog-top-bar">
+      <h1 id="thread-dialog-title" class="dialog-title">Post</h1>
+      <button type="button" id="thread-close-btn" class="icon-btn" aria-label="Close">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div id="thread-focal-body" class="thread-scroll-body"></div>
+    <form id="thread-reply-form" class="thread-reply-composer" novalidate>
+      <div id="thread-reply-target-pill" class="thread-reply-target-pill" hidden>
+        <span id="thread-reply-target-label"></span>
+        <button type="button" id="thread-reply-target-clear" class="thread-reply-target-clear" aria-label="Reset reply target">✕</button>
+      </div>
+      <div id="thread-media-preview-row" class="attachment-preview-row" hidden>
+        <span id="thread-media-pill" class="media-ready-pill">Photo attached</span>
+        <button type="button" id="thread-media-clear-btn" class="text-btn-muted">Remove</button>
+      </div>
+      <div class="thread-reply-row">
+        <label for="thread-media-input" class="tool-icon-btn" title="Attach photo">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="m21 15-4.5-4.5L7 20"/></svg>
+          <span class="visually-hidden">Attach photo</span>
+        </label>
+        <input id="thread-media-input" class="visually-hidden" type="file" accept="image/*,video/*">
+        <textarea id="thread-reply-input" rows="1" maxlength="2000" placeholder="Reply..."></textarea>
+        <button type="submit" class="btn-primary-pill btn-sm">Reply</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="repost-menu-dialog" class="social-dialog" closedby="any" aria-labelledby="repost-menu-title">
+    <div class="dialog-top-bar">
+      <h1 id="repost-menu-title" class="dialog-title">Repost</h1>
+      <button type="button" class="icon-btn" command="close" commandfor="repost-menu-dialog" aria-label="Close">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="sheet-options-stack">
+      <button type="button" id="repost-action-btn" class="sheet-option-btn">
+        <span class="sheet-option-title" id="repost-action-title">Repost</span>
+        <span class="sheet-option-sub" id="repost-action-sub">Share immediately with your friends</span>
+      </button>
+      <button type="button" id="quote-action-btn" class="sheet-option-btn">
+        <span class="sheet-option-title">Quote</span>
+        <span class="sheet-option-sub">Add your own comment or photo</span>
+      </button>
+    </div>
+  </dialog>
+
+  <dialog id="quote-composer-dialog" class="social-dialog" closedby="any" aria-labelledby="quote-composer-title">
+    <div class="dialog-top-bar">
+      <h1 id="quote-composer-title" class="dialog-title">Quote Post</h1>
+      <button type="button" class="icon-btn" command="close" commandfor="quote-composer-dialog" aria-label="Close">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <form id="quote-composer-form" class="dialog-form" novalidate>
+      <textarea id="quote-composer-input" rows="3" maxlength="2000" placeholder="Add your comment..."></textarea>
+      <div id="quote-preview-container"></div>
+      <div class="form-actions-end">
+        <button type="button" class="btn-ghost-pill" command="close" commandfor="quote-composer-dialog">Cancel</button>
+        <button type="submit" class="btn-primary-pill">Share</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="share-post-dialog" class="social-dialog" closedby="any" aria-labelledby="share-post-title">
+    <div class="dialog-top-bar">
+      <h1 id="share-post-title" class="dialog-title">Share Post</h1>
+      <button type="button" class="icon-btn" command="close" commandfor="share-post-dialog" aria-label="Close">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div id="share-send-in-mycelium-wrap" class="share-section-block" hidden>
+      <p class="field-label">Send in Mycelium</p>
+      <div id="share-conversations-row" class="share-conv-row"></div>
+      <div id="share-note-row" class="connect-input-row" hidden>
+        <input id="share-note-input" type="text" maxlength="500" placeholder="Add a message...">
+        <button type="button" id="share-send-btn" class="btn-primary-pill btn-sm">Send</button>
+      </div>
+    </div>
+    <div class="sheet-options-stack">
+      <span class="copy-feedback-wrap copy-feedback-block">
+        <button type="button" id="share-copy-link-btn" class="sheet-option-btn">
+          <span class="sheet-option-title">Copy Mycelium Link</span>
+          <span class="sheet-option-sub">Copy a link anyone on Mycelium can open</span>
+        </button>
+        <span class="copy-status-tip" role="status"></span>
+      </span>
+      <button type="button" id="share-external-btn" class="sheet-option-btn">
+        <span class="sheet-option-title">Share...</span>
+        <span class="sheet-option-sub">Send link or text outside Mycelium</span>
+      </button>
+    </div>
+  </dialog>
+
+  <dialog id="photo-lightbox-dialog" class="lightbox-dialog" closedby="any" aria-label="Photo preview">
+    <div class="lightbox-stage">
+      <button type="button" class="lightbox-close-btn" command="close" commandfor="photo-lightbox-dialog" aria-label="Close photo">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+      <img id="photo-lightbox-img" class="lightbox-img" alt="Full-size photo">
+    </div>
+  </dialog>
+
+  <dialog id="new-chat-dialog" class="social-dialog" closedby="any" aria-labelledby="new-chat-title">
+    <div class="dialog-top-bar">
+      <h1 id="new-chat-title" class="dialog-title">New Chat</h1>
+      <button type="button" class="icon-btn" command="close" commandfor="new-chat-dialog" aria-label="Close">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <form id="new-chat-form" class="dialog-form" novalidate>
+      <div id="new-chat-group-name-wrap" class="field-group" hidden>
+        <label for="new-chat-group-name" class="field-label">Group name (optional)</label>
+        <input id="new-chat-group-name" type="text" maxlength="60" placeholder="Weekend Crew">
+      </div>
+      <div id="new-chat-friends-list" class="new-chat-friends-list"></div>
+      <div class="form-actions-end">
+        <button type="button" class="btn-ghost-pill" command="close" commandfor="new-chat-dialog">Cancel</button>
+        <button type="submit" id="new-chat-start-btn" class="btn-primary-pill" disabled>Start Chat</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="settings-dialog" class="social-dialog" closedby="any" aria-labelledby="settings-dialog-title">
+    <div class="dialog-top-bar">
+      <h1 id="settings-dialog-title" class="dialog-title">Settings</h1>
+      <button type="button" class="icon-btn" command="close" commandfor="settings-dialog" aria-label="Close">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="settings-stack">
+      <div class="settings-backup-banner">
+        <span class="settings-backup-text">Automatic backup active.</span>
+        <button type="button" id="backup-info-btn" class="icon-btn" aria-label="Backup info">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+        </button>
+      </div>
+      <div id="backup-info-tooltip" class="settings-tooltip" hidden>Automatically backed up across your friends whenever you share a post or update your profile.</div>
+      <button type="button" id="settings-recovery-code-btn" class="sheet-option-btn"><span class="sheet-option-title">Recovery Key</span></button>
+      <button type="button" id="settings-sign-in-btn" class="sheet-option-btn">
+        <span class="sheet-option-title">Sign In with Recovery Key</span>
+        <span class="sheet-option-sub">Recover or link your account on this device</span>
+      </button>
+      <button type="button" id="settings-export-backup-btn" class="sheet-option-btn">
+        <span class="sheet-option-title">Export Backup File</span>
+        <span class="sheet-option-sub">Save a password-protected encrypted backup file</span>
+      </button>
+      <button type="button" id="settings-import-backup-btn" class="sheet-option-btn">
+        <span class="sheet-option-title">Import Backup File</span>
+        <span class="sheet-option-sub">Restore your account from a saved encrypted backup file</span>
+      </button>
+      <div class="settings-section">
+        <span class="settings-section-title">Linked Devices</span>
+        <div class="settings-card">
+          <div id="settings-linked-devices-list" class="settings-devices-list"></div>
+        </div>
+      </div>
+      <div class="settings-card">
+        <span class="sheet-option-title">Appearance</span>
+        <div class="appearance-segmented" role="group" aria-label="Appearance">
+          <button type="button" class="appearance-seg-btn" data-appearance="system">System</button>
+          <button type="button" class="appearance-seg-btn" data-appearance="light">Light</button>
+          <button type="button" class="appearance-seg-btn" data-appearance="dark">Dark</button>
+        </div>
+      </div>
+      <div class="settings-card settings-notif-row">
+        <div class="settings-notif-meta">
+          <span class="sheet-option-title">Notifications</span>
+          <span id="settings-notifications-status" class="sheet-option-sub">Managed by browser/system settings</span>
+        </div>
+        <button type="button" id="settings-notifications-enable-btn" class="btn-primary-pill btn-sm" hidden>Enable Notifications</button>
+      </div>
+      <div class="settings-section">
+        <span class="settings-section-title">Privacy</span>
+        <div class="settings-card settings-toggle-group">
+          <label class="settings-toggle-row settings-toggle-item" for="settings-read-receipts-toggle">
+            <span>
+              <span class="sheet-option-title">Read receipts</span>
+              <span class="sheet-option-sub">Share and see when messages are read</span>
+            </span>
+            <input id="settings-read-receipts-toggle" type="checkbox" checked>
+          </label>
+        </div>
+      </div>
+      <div class="settings-section">
+        <span class="settings-section-title">Local</span>
+        <div class="settings-card settings-toggle-group">
+          <label class="settings-toggle-row settings-toggle-item" for="settings-local-board-toggle">
+            <span>
+              <span class="sheet-option-title">Show Local board</span>
+            </span>
+            <input id="settings-local-board-toggle" type="checkbox" checked>
+          </label>
+          <div class="settings-toggle-divider"></div>
+          <label class="settings-toggle-row settings-toggle-item" for="settings-local-pseudo-toggle">
+            <span>
+              <span class="sheet-option-title">Post pseudonymously by default</span>
+            </span>
+            <input id="settings-local-pseudo-toggle" type="checkbox" checked>
+          </label>
+        </div>
+      </div>
+      <div class="settings-section">
+        <span class="settings-section-title">Emoji Reactions</span>
+        <div class="settings-card settings-emoji-card">
+          <div class="settings-emoji-row">
+            <label for="settings-emoji-sex-select" class="sheet-option-title">Sex</label>
+            <select id="settings-emoji-sex-select" class="settings-emoji-select">
+              <option value="neither">Prefer Not To Say</option>
+              <option value="female">Female</option>
+              <option value="male">Male</option>
+            </select>
+          </div>
+          <div class="settings-emoji-tone-block">
+            <span class="sheet-option-title">Emoji skin tone</span>
+            <div id="settings-emoji-tone-row" class="settings-emoji-tone-row" role="group" aria-label="Emoji skin tone">
+              <button type="button" class="settings-emoji-tone-btn is-active" data-skin-tone-index="0" data-skin-tone-hand="🖐️" aria-label="Emoji skin tone 1" aria-pressed="true">🖐️</button>
+              <button type="button" class="settings-emoji-tone-btn" data-skin-tone-index="1" data-skin-tone-hand="🖐🏻" aria-label="Emoji skin tone 2" aria-pressed="false">🖐🏻</button>
+              <button type="button" class="settings-emoji-tone-btn" data-skin-tone-index="2" data-skin-tone-hand="🖐🏼" aria-label="Emoji skin tone 3" aria-pressed="false">🖐🏼</button>
+              <button type="button" class="settings-emoji-tone-btn" data-skin-tone-index="3" data-skin-tone-hand="🖐🏽" aria-label="Emoji skin tone 4" aria-pressed="false">🖐🏽</button>
+              <button type="button" class="settings-emoji-tone-btn" data-skin-tone-index="4" data-skin-tone-hand="🖐🏾" aria-label="Emoji skin tone 5" aria-pressed="false">🖐🏾</button>
+              <button type="button" class="settings-emoji-tone-btn" data-skin-tone-index="5" data-skin-tone-hand="🖐🏿" aria-label="Emoji skin tone 6" aria-pressed="false">🖐🏿</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="settings-section">
+        <span class="settings-section-title">App Updates</span>
+        <div class="settings-card">
+          <span id="settings-app-version" class="sheet-option-title">Version 1.1.3</span>
+          <span class="sheet-option-sub">Up to date</span>
+        </div>
+      </div>
+      <div class="settings-section">
+        <span class="settings-section-title">License &amp; Source</span>
+        <div class="settings-card">
+          <span class="sheet-option-title">GNU AGPL-3.0-or-later</span>
+          <span class="sheet-option-sub">Copyright &copy; 2026 Michael McCulloch and Mycelium Contributors. Provided with no warranty.</span>
+          <span class="sheet-option-sub">
+            <a href="/license" target="_blank" rel="noopener noreferrer">License</a> &middot;
+            <a href="/third-party-notices" target="_blank" rel="noopener noreferrer">Third-Party Notices</a> &middot;
+            <a href="https://gitlab.semanticallyinvalid.net/mycelium/mycelium" target="_blank" rel="noopener noreferrer">Source Code</a>
+          </span>
+        </div>
+      </div>
+      <button type="button" id="settings-invite-friend-btn" class="sheet-option-btn">
+        <span class="sheet-option-title">Invite a Friend</span>
+        <span class="sheet-option-sub">Share an invite link to connect on Mycelium</span>
+      </button>
+      <button type="button" id="settings-send-installer-btn" class="sheet-option-btn" hidden>
+        <span class="sheet-option-title">Send app installer</span>
+      </button>
+      <div id="settings-muted-section" class="settings-card" hidden>
+        <span class="sheet-option-title">Muted Accounts</span>
+        <div id="settings-muted-list" class="settings-muted-list"></div>
+      </div>
+      <div id="settings-blocked-section" class="settings-card" hidden>
+        <span class="sheet-option-title">Blocked Accounts</span>
+        <span class="sheet-option-sub">After unblocking an account, there is a 48-hour waiting period before you can block it again.</span>
+        <div id="settings-blocked-list" class="settings-muted-list"></div>
+      </div>
+      <div class="settings-section">
+        <span class="settings-section-title">Community Review</span>
+        <div class="settings-card settings-toggle-group">
+          <div id="settings-my-restriction-banner" class="settings-restriction-banner" role="note" hidden></div>
+          <label class="settings-toggle-row settings-toggle-item" for="settings-review-opt-in-toggle">
+            <span>
+              <span class="sheet-option-title">Help review community reports</span>
+            </span>
+            <input id="settings-review-opt-in-toggle" type="checkbox">
+          </label>
+          <div class="settings-toggle-divider"></div>
+          <button type="button" id="settings-open-review-inbox-btn" class="sheet-option-btn settings-review-inbox-btn">
+            <span class="settings-review-inbox-head">
+              <span class="sheet-option-title">Open Review Inbox</span>
+              <span id="settings-pending-review-pill" class="nav-badge" hidden>0</span>
+            </span>
+            <span class="sheet-option-sub">View account notices and pending community reviews</span>
+          </button>
+        </div>
+      </div>
+      <details id="settings-relay-details" class="onboarding-relay-details settings-relay-details">
+        <summary class="onboarding-relay-summary">Advanced connection</summary>
+        <form id="settings-home-relay-form" class="dialog-form" novalidate>
+          <div class="field-group">
+            <label for="settings-home-relay-input" class="field-label">Home Relay</label>
+            <input id="settings-home-relay-input" type="text" autocomplete="off" spellcheck="false" placeholder="relay.example.com#code">
+          </div>
+          <div class="form-actions-end">
+            <button type="button" id="settings-home-relay-clear" class="btn-ghost-pill btn-sm" hidden>Clear</button>
+            <button type="submit" class="btn-primary-pill btn-sm">Save</button>
+          </div>
+        </form>
+      </details>
+    </div>
+  </dialog>
+
+  <dialog id="edit-profile-dialog" class="social-dialog" closedby="any" aria-labelledby="edit-profile-title">
+    <div class="dialog-top-bar">
+      <h1 id="edit-profile-title" class="dialog-title">Edit Profile</h1>
+      <button type="button" class="icon-btn" command="close" commandfor="edit-profile-dialog" aria-label="Close">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <form id="edit-profile-form" class="dialog-form" novalidate>
+      <div class="field-group">
+        <label for="edit-profile-name" class="field-label">Your Name</label>
+        <input id="edit-profile-name" type="text" required maxlength="60">
+      </div>
+      <div class="field-group">
+        <label for="edit-profile-bio" class="field-label">Bio</label>
+        <textarea id="edit-profile-bio" rows="3" maxlength="200" placeholder="A short bio about you..."></textarea>
+      </div>
+      <div class="field-group">
+        <label for="edit-profile-avatar-input" class="field-label">Profile Photo</label>
+        <input id="edit-profile-avatar-input" type="file" accept="image/*">
+      </div>
+      <div class="field-group">
+        <label for="edit-profile-banner-input" class="field-label">Cover Photo</label>
+        <input id="edit-profile-banner-input" type="file" accept="image/*">
+      </div>
+      <div class="form-actions-end">
+        <button type="button" class="btn-ghost-pill" command="close" commandfor="edit-profile-dialog">Cancel</button>
+        <button type="submit" class="btn-primary-pill">Save Changes</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="recovery-code-dialog" class="social-dialog" closedby="any" aria-labelledby="recovery-code-title">
+    <div class="dialog-top-bar">
+      <h1 id="recovery-code-title" class="dialog-title">Recovery Key</h1>
+      <button type="button" class="icon-btn" command="close" commandfor="recovery-code-dialog" aria-label="Close">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <pre id="recovery-code-display" class="recovery-code-box">Loading...</pre>
+    <p class="dialog-subtitle">Use your Recovery Key to sign in on another phone or computer, or to recover your account if you lose this device.</p>
+    <div class="form-actions-end">
+      <span class="copy-feedback-wrap">
+        <button type="button" id="copy-recovery-code-btn" class="btn-primary-pill">Copy Recovery Key</button>
+        <span class="copy-status-tip" role="status"></span>
+      </span>
+    </div>
+  </dialog>
+
+  <dialog id="sign-in-dialog" class="social-dialog" closedby="any" aria-labelledby="sign-in-dialog-title">
+    <div class="dialog-top-bar">
+      <h1 id="sign-in-dialog-title" class="dialog-title">Sign In with Recovery Key</h1>
+      <button type="button" class="icon-btn" command="close" commandfor="sign-in-dialog" aria-label="Close">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <p class="dialog-subtitle">Enter your Recovery Key to sign in on this device and bring back your account.</p>
+    <form id="settings-signin-form" class="dialog-form" novalidate>
+      <div class="field-group">
+        <label for="settings-signin-recovery-code" class="field-label">Recovery Key</label>
+        <div class="connect-input-row">
+          <input id="settings-signin-recovery-code" class="recovery-input-mono" type="text" required autocomplete="off" spellcheck="false" placeholder="MYC-..." autofocus>
+          <button type="button" id="settings-recover-paste-btn" class="btn-outline-sm">Paste</button>
+        </div>
+      </div>
+      <div class="field-group">
+        <label for="settings-signin-device-label" class="field-label">Device Name (optional)</label>
+        <input id="settings-signin-device-label" type="text" maxlength="48" placeholder="Desktop">
+      </div>
+      <div id="settings-signin-status" class="dialog-status is-error" role="status" hidden></div>
+      <div class="form-actions-end">
+        <button type="button" class="btn-ghost-pill" command="close" commandfor="sign-in-dialog">Cancel</button>
+        <button type="submit" id="settings-signin-submit" class="btn-primary-pill">Sign In</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="content-edit-dialog" class="social-dialog" closedby="any" aria-labelledby="content-edit-title">
+    <div class="dialog-top-bar">
+      <h1 id="content-edit-title" class="dialog-title">Edit Post</h1>
+      <button type="button" class="icon-btn" command="close" commandfor="content-edit-dialog" aria-label="Close">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <form id="content-edit-form" class="dialog-form" novalidate>
+      <div class="field-group">
+        <label for="content-edit-textarea" id="content-edit-label" class="field-label">Post</label>
+        <textarea id="content-edit-textarea" name="body" rows="4" maxlength="2000" required autofocus></textarea>
+      </div>
+      <div id="content-edit-error" class="inline-error" role="status" hidden>Please enter text before saving.</div>
+      <div class="form-actions-end">
+        <button type="button" class="btn-ghost-pill" command="close" commandfor="content-edit-dialog">Cancel</button>
+        <button type="submit" id="content-edit-submit" class="btn-primary-pill">Save Changes</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="event-edit-dialog" class="social-dialog" closedby="any" aria-labelledby="event-edit-title">
+    <div class="dialog-top-bar">
+      <h1 id="event-edit-title" class="dialog-title">Edit Event</h1>
+      <button type="button" class="icon-btn" command="close" commandfor="event-edit-dialog" aria-label="Close">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <form id="event-edit-form" class="dialog-form" novalidate>
+      <div class="field-group">
+        <label for="event-edit-title-input" class="field-label">Event Name</label>
+        <input id="event-edit-title-input" name="title" type="text" required minlength="2" maxlength="100" autofocus>
+      </div>
+      <div class="field-group">
+        <label for="event-edit-starts-input" class="field-label">Date &amp; Time</label>
+        <input id="event-edit-starts-input" name="startsAt" type="datetime-local">
+      </div>
+      <div class="field-group">
+        <label for="event-edit-location-input" class="field-label">Address</label>
+        <input id="event-edit-location-input" name="location" type="text" maxlength="160">
+      </div>
+      <fieldset class="event-deadline-controls">
+        <legend class="field-label">RSVP Deadline</legend>
+        <label for="event-edit-deadline-mode" class="visually-hidden">RSVP deadline mode</label>
+        <select id="event-edit-deadline-mode" name="rsvpDeadlineMode">
+          <option value="relative">Before event starts</option>
+          <option value="absolute">Specific date &amp; time</option>
+          <option value="none">No deadline</option>
+        </select>
+        <div id="event-edit-deadline-relative-wrap" class="event-deadline-relative-row">
+          <label for="event-edit-deadline-rel-value" class="visually-hidden">Time before start</label>
+          <input id="event-edit-deadline-rel-value" name="rsvpDeadlineRelValue" type="number" min="1" max="8760" value="24" inputmode="numeric">
+          <label for="event-edit-deadline-rel-unit" class="visually-hidden">Time unit</label>
+          <select id="event-edit-deadline-rel-unit" name="rsvpDeadlineRelUnit">
+            <option value="minutes">minutes before</option>
+            <option value="hours" selected>hours before</option>
+            <option value="days">days before</option>
+          </select>
+        </div>
+        <div id="event-edit-deadline-absolute-wrap" hidden>
+          <label for="event-edit-deadline-absolute-input" class="visually-hidden">Deadline date &amp; time</label>
+          <input id="event-edit-deadline-absolute-input" name="rsvpDeadlineAbsolute" type="datetime-local">
+        </div>
+      </fieldset>
+      <div class="field-group">
+        <label for="event-edit-desc-input" class="field-label">Description</label>
+        <textarea id="event-edit-desc-input" name="description" rows="3" maxlength="600"></textarea>
+      </div>
+      <label class="settings-toggle-row gathering-checkin-row" for="event-edit-checkin-checkbox">
+        <span>
+          <span class="sheet-option-title">Enable venue QR check-in</span>
+          <span class="sheet-option-sub">Let invited guests scan a QR code at the door</span>
+        </span>
+        <input id="event-edit-checkin-checkbox" name="checkinEnabled" type="checkbox">
+      </label>
+      <div id="event-edit-error" class="inline-error" role="status" hidden>Please enter an event name.</div>
+      <div class="form-actions-end">
+        <button type="button" class="btn-ghost-pill" command="close" commandfor="event-edit-dialog">Cancel</button>
+        <button type="submit" id="event-edit-submit" class="btn-primary-pill">Save Changes</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="gathering-invite-dialog" class="social-dialog" closedby="any" aria-labelledby="gathering-invite-title">
+    <div class="dialog-top-bar">
+      <h1 id="gathering-invite-title" class="dialog-title">Invite Friends</h1>
+      <button type="button" class="icon-btn" command="close" commandfor="gathering-invite-dialog" aria-label="Close">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <p id="gathering-invite-subtitle" class="dialog-subtitle">Choose friends to invite to this event.</p>
+    <form id="gathering-invite-form" class="dialog-form" novalidate>
+      <div id="gathering-invite-list" class="event-invitees-list"></div>
+      <div id="gathering-invite-status" class="dialog-status is-error" role="status" hidden></div>
+      <div class="form-actions-end">
+        <button type="button" class="btn-ghost-pill" command="close" commandfor="gathering-invite-dialog">Cancel</button>
+        <button type="submit" id="gathering-invite-submit-btn" class="btn-primary-pill" disabled>Send Invites</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="device-revoke-dialog" class="social-dialog" closedby="any" aria-labelledby="device-revoke-title">
+    <h1 id="device-revoke-title" class="dialog-title">Remove device?</h1>
+    <p id="device-revoke-subtitle" class="dialog-subtitle">It will immediately lose access to your account.</p>
+    <form method="dialog" class="form-actions-end">
+      <button type="submit" value="cancel" class="btn-ghost-pill" autofocus>Cancel</button>
+      <button type="submit" value="confirm" class="btn-danger-pill">Remove</button>
+    </form>
+  </dialog>
+
+  <dialog id="content-delete-dialog" class="social-dialog" closedby="any" aria-labelledby="content-delete-title">
+    <div class="dialog-top-bar">
+      <h1 id="content-delete-title" class="dialog-title">Delete</h1>
+      <button type="button" class="icon-btn" command="close" commandfor="content-delete-dialog" aria-label="Close">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <p id="content-delete-message" class="dialog-subtitle"></p>
+    <div id="content-delete-error" class="inline-error dialog-delete-error" role="status" hidden></div>
+    <div class="form-actions-end">
+      <button type="button" id="content-delete-cancel-btn" class="btn-ghost-pill" command="close" commandfor="content-delete-dialog" autofocus>Cancel</button>
+      <button type="button" id="content-delete-confirm-btn" class="btn-danger-pill">Delete</button>
+    </div>
+  </dialog>
+
+  <dialog id="emoji-picker-dialog" class="social-dialog emoji-picker-dialog" closedby="any" aria-labelledby="emoji-picker-title">
+    <div class="dialog-top-bar">
+      <h1 id="emoji-picker-title" class="dialog-title">Choose Reaction</h1>
+      <button type="button" class="icon-btn" command="close" commandfor="emoji-picker-dialog" aria-label="Close">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="emoji-picker-search-wrap">
+      <label for="emoji-picker-search" class="visually-hidden">Search emojis</label>
+      <input id="emoji-picker-search" class="emoji-picker-search" type="search" autocomplete="off" spellcheck="false" placeholder="Search emojis...">
+    </div>
+    <div id="emoji-picker-tabs" class="emoji-picker-tabs" role="tablist" aria-label="Emoji categories"></div>
+    <div id="emoji-picker-grid" class="emoji-picker-grid" role="tabpanel"></div>
+  </dialog>
+
+  <dialog id="create-group-dialog" class="social-dialog" closedby="any" aria-labelledby="create-group-title">
+    <div class="dialog-top-bar">
+      <h1 id="create-group-title" class="dialog-title">Create Group</h1>
+      <button type="button" class="icon-btn" command="close" commandfor="create-group-dialog" aria-label="Close">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <form id="create-group-form" class="dialog-form" novalidate>
+      <div class="field-group">
+        <label for="create-group-name-input" class="field-label">Group Name</label>
+        <input id="create-group-name-input" type="text" required minlength="1" maxlength="80" placeholder="Oak Street Tool Library" autofocus>
+      </div>
+      <div class="field-group">
+        <label for="create-group-desc-input" class="field-label">Description (optional)</label>
+        <textarea id="create-group-desc-input" rows="2" maxlength="280" placeholder="What this group is about..."></textarea>
+      </div>
+      <div class="field-group">
+        <label for="create-group-policy-select" class="field-label">Who can join</label>
+        <select id="create-group-policy-select">
+          <option value="steward_invite_only">Admin invite only</option>
+          <option value="member_vouched">Members can invite</option>
+          <option value="local_proximity_open">Open to nearby members</option>
+        </select>
+      </div>
+      <label class="settings-toggle-row" for="create-group-chat-cb">
+        <span>
+          <span class="sheet-option-title">Group chat</span>
+          <span class="sheet-option-sub">Create a shared chat room for members</span>
+        </span>
+        <input id="create-group-chat-cb" type="checkbox" checked>
+      </label>
+      <fieldset class="event-invitees-picker">
+        <legend class="field-label">Add Friends (optional)</legend>
+        <div id="create-group-members-list" class="event-invitees-list"></div>
+      </fieldset>
+      <div id="create-group-status" class="dialog-status is-error" role="status" hidden></div>
+      <div class="form-actions-end">
+        <button type="button" class="btn-ghost-pill" command="close" commandfor="create-group-dialog">Cancel</button>
+        <button type="submit" id="create-group-submit-btn" class="btn-primary-pill">Create Group</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="block-account-dialog" class="social-dialog" closedby="any" aria-labelledby="block-account-title">
+    <div class="dialog-top-bar">
+      <h1 id="block-account-title" class="dialog-title">Block account?</h1>
+      <button type="button" class="icon-btn" command="close" commandfor="block-account-dialog" aria-label="Close">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <p class="dialog-subtitle">You won't see each other's messages, posts, replies, or search results. If you unblock them later, you'll need to wait 48 hours before blocking them again.</p>
+    <div id="block-account-status" class="dialog-status is-error" role="status" hidden></div>
+    <div class="form-actions-end">
+      <button type="button" id="block-account-cancel-btn" class="btn-ghost-pill" command="close" commandfor="block-account-dialog" autofocus>Cancel</button>
+      <button type="button" id="block-account-confirm-btn" class="btn-danger-pill">Block</button>
+    </div>
+  </dialog>
+
+  <dialog id="context-note-dialog" class="social-dialog" closedby="any" aria-labelledby="context-note-dialog-title">
+    <div class="dialog-top-bar">
+      <h1 id="context-note-dialog-title" class="dialog-title">Add context note</h1>
+      <button type="button" class="icon-btn" command="close" commandfor="context-note-dialog" aria-label="Close">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <p class="dialog-subtitle">Share neutral, source-backed background that readers across different perspectives find helpful.</p>
+    <form id="context-note-form" class="dialog-form" novalidate>
+      <div class="field-group">
+        <label for="context-note-body" class="field-label">Context note</label>
+        <textarea id="context-note-body" name="body" rows="4" required maxlength="560" placeholder="Add concise, helpful background context..." autofocus></textarea>
+      </div>
+      <div class="field-group">
+        <label for="context-note-source-url" class="field-label">Source link (optional, https://)</label>
+        <input id="context-note-source-url" name="sourceUrl" type="url" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="https://example.org/source">
+      </div>
+      <div id="context-note-status" class="dialog-status is-error" role="status" hidden></div>
+      <div class="form-actions-end">
+        <button type="button" class="btn-ghost-pill" command="close" commandfor="context-note-dialog">Cancel</button>
+        <button type="submit" id="context-note-submit-btn" class="btn-primary-pill">Submit Note</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="report-dialog" class="social-dialog report-dialog" closedby="any" aria-labelledby="report-dialog-title">
+    <div class="dialog-top-bar">
+      <h1 id="report-dialog-title" class="dialog-title">Report</h1>
+      <button type="button" class="icon-btn" command="close" commandfor="report-dialog" aria-label="Close">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+
+    <div id="report-main-view" class="report-main-view">
+      <div id="report-context-note-callout" class="report-context-callout">
+        <button type="button" id="report-add-context-note-btn" class="text-link-btn">Disagree with a claim? Add a context note</button>
+      </div>
+      <p id="report-dialog-subtitle" class="dialog-subtitle">Choose the reason that best describes the issue.</p>
+      <form id="report-form" class="dialog-form report-tracks-form" novalidate>
+        <div class="report-tracks-scroll">
+          <fieldset class="report-track-fieldset">
+            <legend class="report-track-legend">Severe harm &amp; emergencies</legend>
+            <label class="report-radio-card">
+              <input type="radio" name="category" value="child_safety" required>
+              <span class="report-radio-copy">
+                <span class="report-radio-title">Child safety</span>
+                <span class="report-radio-sub">Exploitation, abuse, or endangerment of a minor</span>
+              </span>
+            </label>
+            <label class="report-radio-card">
+              <input type="radio" name="category" value="terrorism_gore">
+              <span class="report-radio-copy">
+                <span class="report-radio-title">Extreme violence or terrorism</span>
+                <span class="report-radio-sub">Graphic violence or violent extremism</span>
+              </span>
+            </label>
+          </fieldset>
+
+          <fieldset class="report-track-fieldset">
+            <legend class="report-track-legend">Personal privacy &amp; crisis support</legend>
+            <label class="report-radio-card">
+              <input type="radio" name="category" value="ncii">
+              <span class="report-radio-copy">
+                <span class="report-radio-title">Intimate media shared without consent</span>
+                <span class="report-radio-sub">Private photos or videos shared without permission</span>
+              </span>
+            </label>
+            <label class="report-radio-card">
+              <input type="radio" name="category" value="doxxing">
+              <span class="report-radio-copy">
+                <span class="report-radio-title">Private personal information</span>
+                <span class="report-radio-sub">Home address, phone number, or sensitive ID shared to harass</span>
+              </span>
+            </label>
+            <label class="report-radio-card">
+              <input type="radio" name="category" value="self_harm">
+              <span class="report-radio-copy">
+                <span class="report-radio-title">Self-harm or suicide concern</span>
+                <span class="report-radio-sub">Someone may be in crisis — shares private support resources without penalizing their account</span>
+              </span>
+            </label>
+          </fieldset>
+
+          <fieldset class="report-track-fieldset">
+            <legend class="report-track-legend">Media labels &amp; unwanted volume</legend>
+            <label class="report-radio-card">
+              <input type="radio" name="category" value="explicit_media">
+              <span class="report-radio-copy">
+                <span class="report-radio-title">Unlabeled adult media</span>
+                <span class="report-radio-sub">Sensitive or adult imagery shared without a blur label</span>
+              </span>
+            </label>
+            <label class="report-radio-card">
+              <input type="radio" name="category" value="spam">
+              <span class="report-radio-copy">
+                <span class="report-radio-title">Spam or repetitive flooding</span>
+                <span class="report-radio-sub">Unsolicited bulk messages or repeated promotional posts</span>
+              </span>
+            </label>
+          </fieldset>
+
+          <fieldset class="report-track-fieldset">
+            <legend class="report-track-legend">Community standards review</legend>
+            <label class="report-radio-card">
+              <input type="radio" name="category" value="scam_fraud">
+              <span class="report-radio-copy">
+                <span class="report-radio-title">Scam or financial fraud</span>
+                <span class="report-radio-sub">Phishing, deceptive schemes, or impersonation for money</span>
+              </span>
+            </label>
+            <label class="report-radio-card">
+              <input type="radio" name="category" value="impersonation">
+              <span class="report-radio-copy">
+                <span class="report-radio-title">Impersonation</span>
+                <span class="report-radio-sub">Pretending to be another person or organization</span>
+              </span>
+            </label>
+            <label class="report-radio-card">
+              <input type="radio" name="category" value="not_a_human">
+              <span class="report-radio-copy">
+                <span class="report-radio-title">Automated or fake account</span>
+                <span class="report-radio-sub">Coordinated automated behavior pretending to be a person</span>
+              </span>
+            </label>
+            <label class="report-radio-card">
+              <input type="radio" name="category" value="harassment_hate">
+              <span class="report-radio-copy">
+                <span class="report-radio-title">Harassment, hate, or threats</span>
+                <span class="report-radio-sub">Targeted abuse, hateful slurs, or threats of harm</span>
+              </span>
+            </label>
+            <label class="report-radio-card">
+              <input type="radio" name="category" value="illegal_behavior">
+              <span class="report-radio-copy">
+                <span class="report-radio-title">Illegal or dangerous goods</span>
+                <span class="report-radio-sub">Unlawful sales or dangerous regulated activities</span>
+              </span>
+            </label>
+            <label class="report-radio-card">
+              <input type="radio" name="category" value="self_harm_encouragement">
+              <span class="report-radio-copy">
+                <span class="report-radio-title">Encouraging self-harm</span>
+                <span class="report-radio-sub">Urging or instructing someone to hurt themselves</span>
+              </span>
+            </label>
+          </fieldset>
+        </div>
+
+        <div id="report-status" class="dialog-status is-error" role="status" hidden></div>
+        <div class="form-actions-end">
+          <button type="button" class="btn-ghost-pill" command="close" commandfor="report-dialog">Cancel</button>
+          <button type="submit" id="report-submit-btn" class="btn-danger-pill">Submit Report</button>
+        </div>
+      </form>
+    </div>
+
+    <div id="report-crisis-panel" class="crisis-support-card" hidden>
+      <h2 class="crisis-support-title">988 Suicide &amp; Crisis Lifeline</h2>
+      <p class="crisis-support-copy">Thank you for looking out for someone in our community. Free, confidential support from a trained counselor is available 24/7 — for someone you care about or for yourself.</p>
+      <div class="crisis-contact-box">
+        <div class="crisis-contact-line">
+          <strong>Call or text 988</strong>
+          <span>Available 24 hours a day, 7 days a week (US &amp; Canada)</span>
+        </div>
+        <div class="crisis-contact-actions">
+          <a href="tel:988" class="btn-primary-pill btn-sm">Call 988</a>
+          <a href="sms:988" class="btn-outline-sm">Text 988</a>
+          <a href="https://988lifeline.org" target="_blank" rel="noopener noreferrer" class="btn-outline-sm">988lifeline.org</a>
+        </div>
+        <p class="field-help">Outside the US or Canada, please reach out to your local crisis line or emergency support service.</p>
+      </div>
+      <div class="form-actions-end">
+        <button type="button" id="report-crisis-done-btn" class="btn-primary-pill" command="close" commandfor="report-dialog">Done</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="review-dialog" class="social-dialog review-dialog" closedby="any" aria-labelledby="review-dialog-title">
+    <div class="dialog-top-bar">
+      <h1 id="review-dialog-title" class="dialog-title">Community Review</h1>
+      <button type="button" class="icon-btn" command="close" commandfor="review-dialog" aria-label="Close">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="review-dialog-scroll">
+      <section class="review-section" aria-labelledby="review-notices-heading">
+        <h2 id="review-notices-heading" class="review-section-title">Notices about your account</h2>
+        <div id="review-notices-list" class="review-notices-list"></div>
+      </section>
+      <section class="review-section" aria-labelledby="review-pending-heading">
+        <div class="review-section-head">
+          <h2 id="review-pending-heading" class="review-section-title">Pending reviews</h2>
+          <span id="review-pending-count-badge" class="intro-count-badge" hidden>0</span>
+        </div>
+        <div id="review-pending-list" class="review-pending-list"></div>
+      </section>
+    </div>
+  </dialog>
+
+  <dialog id="event-checkin-qr-dialog" class="social-dialog checkin-qr-dialog" closedby="any" aria-labelledby="event-checkin-qr-title">
+    <div class="dialog-top-bar no-print">
+      <h1 id="event-checkin-qr-title" class="dialog-title">Venue Check-In QR</h1>
+      <button type="button" class="icon-btn" command="close" commandfor="event-checkin-qr-dialog" aria-label="Close">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div id="event-checkin-qr-printable" class="checkin-qr-printable">
+      <h2 id="event-checkin-qr-event-title" class="checkin-qr-event-title">Event Check-In</h2>
+      <p class="dialog-subtitle">Have invited guests scan this QR code at the venue to check in.</p>
+      <div class="qr-card-box">
+        <div id="event-checkin-qr-svg-wrap" class="pair-qr-svg-wrap checkin-qr-svg-wrap"></div>
+        <div class="qr-link-row no-print">
+          <label for="event-checkin-qr-uri" class="visually-hidden">Check-in link</label>
+          <input id="event-checkin-qr-uri" class="invite-uri-input" type="text" readonly value="">
+          <span class="copy-feedback-wrap">
+            <button type="button" id="event-checkin-qr-copy-btn" class="btn-outline-sm">Copy Link</button>
+            <span class="copy-status-tip" role="status"></span>
+          </span>
+        </div>
+      </div>
+      <div id="event-checkin-qr-status" class="dialog-status is-error no-print" role="status" hidden></div>
+    </div>
+    <div class="form-actions-end no-print">
+      <button type="button" id="event-checkin-qr-download-btn" class="btn-outline-sm">Download SVG</button>
+      <button type="button" id="event-checkin-qr-print-btn" class="btn-primary-pill btn-sm">Print QR</button>
+    </div>
+  </dialog>
+
+  <dialog id="event-checkin-scan-dialog" class="social-dialog checkin-scan-dialog" closedby="any" aria-labelledby="event-checkin-scan-title">
+    <div class="dialog-top-bar">
+      <h1 id="event-checkin-scan-title" class="dialog-title">Check In</h1>
+      <button type="button" class="icon-btn" command="close" commandfor="event-checkin-scan-dialog" aria-label="Close">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <p id="event-checkin-scan-subtitle" class="dialog-subtitle">Scan the venue QR code with your camera, choose a photo, or paste the check-in link.</p>
+    <div class="checkin-scan-tools">
+      <div id="checkin-camera-wrap" class="checkin-camera-wrap" hidden>
+        <video id="checkin-camera-video" class="checkin-camera-video" playsinline muted></video>
+      </div>
+      <div class="checkin-scan-actions">
+        <button type="button" id="checkin-camera-toggle-btn" class="btn-primary-pill btn-sm">Use Camera</button>
+        <label class="btn-outline-sm checkin-photo-label" for="checkin-photo-input">
+          <span>Scan QR Photo</span>
+          <input id="checkin-photo-input" type="file" accept="image/*" capture="environment" class="visually-hidden">
+        </label>
+      </div>
+    </div>
+    <div class="dialog-divider"><span>Or paste check-in link</span></div>
+    <form id="event-checkin-paste-form" class="dialog-form" novalidate>
+      <div class="field-group">
+        <label for="checkin-uri-input" class="field-label">Check-In Link</label>
+        <input id="checkin-uri-input" type="text" autocomplete="off" spellcheck="false" placeholder="Paste check-in link...">
+      </div>
+      <div id="event-checkin-scan-status" class="dialog-status" role="status" hidden></div>
+      <div class="form-actions-end">
+        <button type="button" class="btn-ghost-pill" command="close" commandfor="event-checkin-scan-dialog">Cancel</button>
+        <button type="submit" id="event-checkin-scan-submit-btn" class="btn-primary-pill">Check In</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="backup-export-dialog" class="social-dialog" closedby="any" aria-labelledby="backup-export-title">
+    <div class="dialog-top-bar">
+      <h1 id="backup-export-title" class="dialog-title">Export Backup File</h1>
+      <button type="button" class="icon-btn" command="close" commandfor="backup-export-dialog" aria-label="Close">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <p class="dialog-subtitle">Choose a password of at least 8 characters to protect your backup file. Store both the file and password safely.</p>
+    <form id="backup-export-form" class="dialog-form" novalidate>
+      <div class="field-group">
+        <label for="backup-export-password" class="field-label">Backup Password</label>
+        <input id="backup-export-password" type="password" required minlength="8" autocomplete="new-password" placeholder="At least 8 characters" autofocus>
+      </div>
+      <div class="field-group">
+        <label for="backup-export-confirm" class="field-label">Confirm Password</label>
+        <input id="backup-export-confirm" type="password" required minlength="8" autocomplete="new-password" placeholder="Re-enter password">
+      </div>
+      <div id="backup-export-status" class="dialog-status is-error" role="status" hidden></div>
+      <div class="form-actions-end">
+        <button type="button" class="btn-ghost-pill" command="close" commandfor="backup-export-dialog">Cancel</button>
+        <button type="submit" id="backup-export-submit-btn" class="btn-primary-pill">Export Backup</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="backup-import-dialog" class="social-dialog" closedby="any" aria-labelledby="backup-import-title">
+    <div class="dialog-top-bar">
+      <h1 id="backup-import-title" class="dialog-title">Import Backup File</h1>
+      <button type="button" class="icon-btn" command="close" commandfor="backup-import-dialog" aria-label="Close">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <p class="dialog-subtitle">Choose your encrypted backup file and enter the password you created when exporting it.</p>
+    <form id="backup-import-form" class="dialog-form" novalidate>
+      <div class="field-group">
+        <label for="backup-import-file" class="field-label">Encrypted Backup File</label>
+        <input id="backup-import-file" type="file" accept=".mycbak,application/octet-stream" required>
+      </div>
+      <div class="field-group">
+        <label for="backup-import-password" class="field-label">Backup Password</label>
+        <input id="backup-import-password" type="password" required autocomplete="current-password" placeholder="Enter backup password">
+      </div>
+      <div id="backup-import-status" class="dialog-status is-error" role="status" hidden></div>
+      <div class="form-actions-end">
+        <button type="button" class="btn-ghost-pill" command="close" commandfor="backup-import-dialog">Cancel</button>
+        <button type="submit" id="backup-import-submit-btn" class="btn-primary-pill">Import Backup</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

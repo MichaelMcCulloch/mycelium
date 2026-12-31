@@ -1,0 +1,34 @@
+[package]
+name = "mycelium-keystore"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+license = "AGPL-3.0-or-later"
+description = "Hardware-agnostic encrypted keystore abstractions and Argon2id key wrapping for Mycelium"
+
+[features]
+default = ["linux-tpm", "os-keyring"]
+linux-tpm = ["dep:tss-esapi"]
+os-keyring = ["dep:keyring"]
+
+[dependencies]
+argon2.workspace = true
+base64.workspace = true
+blake3.workspace = true
+chacha20poly1305.workspace = true
+ciborium.workspace = true
+p256.workspace = true
+rand.workspace = true
+serde.workspace = true
+serde_bytes.workspace = true
+sha2.workspace = true
+subtle.workspace = true
+thiserror.workspace = true
+zeroize.workspace = true
+
+[target.'cfg(target_os = "linux")'.dependencies]
+tss-esapi = { workspace = true, optional = true }
+
+[target.'cfg(any(target_os = "linux", target_os = "macos", target_os = "windows"))'.dependencies]
+keyring = { workspace = true, optional = true }

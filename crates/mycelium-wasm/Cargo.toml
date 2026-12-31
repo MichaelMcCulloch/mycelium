@@ -1,0 +1,27 @@
+[package]
+name = "mycelium-wasm"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+license = "AGPL-3.0-or-later"
+description = "Capability-sandboxed Wasmtime component host runtime for Mycelium applets"
+
+[dependencies]
+bao-tree.workspace = true
+blake3.workspace = true
+hex.workspace = true
+mycelium-caps.workspace = true
+mycelium-crypto.workspace = true
+mycelium-data.workspace = true
+rand.workspace = true
+serde.workspace = true
+serde_bytes.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+toml.workspace = true
+wasmtime.workspace = true
+
+[dev-dependencies]
+wasm-encoder.workspace = true

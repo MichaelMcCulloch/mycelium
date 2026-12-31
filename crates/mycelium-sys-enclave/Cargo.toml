@@ -1,0 +1,18 @@
+[package]
+name = "mycelium-sys-enclave"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+license = "AGPL-3.0-or-later"
+description = "Audited OS memory-locking and anti-dumping enclave wrapper for Mycelium"
+
+[dependencies]
+thiserror.workspace = true
+zeroize.workspace = true
+
+[target.'cfg(unix)'.dependencies]
+libc.workspace = true
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ["cfg(kani)"] }
